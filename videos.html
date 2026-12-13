@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Range Card · Shooter guide videos</title>
+<meta name="description" content="Five short videos: install Range Card, register, log a session, add targets and submit to your coach.">
+<meta property="og:title" content="Range Card · Shooter guide videos">
+<meta property="og:description" content="Watch the 5 short videos, then open the app and register.">
+<meta property="og:image" content="https://kthilagesh.github.io/Rangecard/icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0c1631">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@600&display=swap">
+<style>
+:root{--bg:#f3f6fc;--sf:#fff;--ink:#111a33;--mu:#56607a;--ln:#dbe1ee;--ac:#e4572e;--hd1:#0c1631;--hd2:#1e3a8a;--gold:#f59e0b}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1120;--sf:#131c31;--ink:#e7ecf7;--mu:#9aa6c2;--ln:#26324d;--ac:#ff7a4d}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,-apple-system,sans-serif}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;margin:0;line-height:1.05;text-transform:uppercase;letter-spacing:.02em}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(160deg,var(--hd2),var(--hd1));color:#fff;padding:26px 0 30px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:64px;height:64px;border-radius:15px;flex:none}
+.eyebrow{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+header h1{font-size:38px;margin-top:4px}
+header p{margin:14px 0 0;opacity:.9}
+main{padding:20px 0 50px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.open{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:var(--ac);color:#fff;font-weight:600;font-size:18px;text-decoration:none}
+.mu{color:var(--mu);font-size:14px;margin:0}
+ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.vid h2{font-size:24px;display:flex;align-items:baseline;gap:10px}
+.vid h2 span{font:600 14px "IBM Plex Mono",monospace;color:var(--ac);letter-spacing:.08em}
+video{width:100%;max-width:360px;align-self:center;aspect-ratio:9/16;background:#05080f;border-radius:12px;display:block}
+footer{text-align:center;color:var(--mu);font-size:14px;padding:0 0 40px}
+</style></head><body>
+<header><div class="wrap">
+  <div class="brand"><img src="apple-touch-icon.png" alt=""><div><div class="eyebrow">Shooter guide</div><h1>Range Card</h1></div></div>
+  <p>Start with the 3-minute overview, then the 5 short how-to videos. Then open the app and register.</p>
+</div></header>
+<main class="wrap">
+  <section class="card">
+    <a class="open" href="./">Open Range Card</a>
+    <p class="mu">iPhone: open in <b>Safari</b>. Android: open in <b>Chrome</b>.</p>
+    <ol>
+      <li>Add Range Card to your home screen (video 1).</li>
+      <li>Register with your name, Shooter ID and WhatsApp number (video 2).</li>
+      <li>Your coach approves you and sends your approval code on WhatsApp.</li>
+    </ol>
+    <p class="mu">Your record stays on your own phone. No other shooter can see it.</p>
+  </section>
+
+  <section class="card vid"><h2><span>&#9654;</span>Range Card in 3 minutes</h2>
+    <p class="mu">Shooter app and coach app. Trial version.</p>
+    <video controls playsinline preload="metadata" poster="poster-app.jpg" src="range-card-app.mp4"></video></section>
+
+  <section class="card vid"><h2><span>1</span>Install the app</h2>
+    <video controls playsinline preload="metadata" poster="poster1-install.jpg" src="video1-install.mp4"></video></section>
+  <section class="card vid"><h2><span>2</span>Register and get approved</h2>
+    <video controls playsinline preload="metadata" poster="poster2-register.jpg" src="video2-register.mp4"></video></section>
+  <section class="card vid"><h2><span>3</span>Log a session</h2>
+    <video controls playsinline preload="metadata" poster="poster3-log.jpg" src="video3-log.mp4"></video></section>
+  <section class="card vid"><h2><span>4</span>Targets and Grouping prac</h2>
+    <video controls playsinline preload="metadata" poster="poster4-targets.jpg" src="video4-targets.mp4"></video></section>
+  <section class="card vid"><h2><span>5</span>Submit and see records</h2>
+    <video controls playsinline preload="metadata" poster="poster5-submit.jpg" src="video5-submit.mp4"></video></section>
+
+  <a class="open" href="./">Open Range Card</a>
+</main>
+<footer>Coach K Thilagesh · ISSF Certified Shooting Sports Coach · Rifle</footer>
+<script>
+// one video at a time
+document.querySelectorAll("video").forEach(v => v.addEventListener("play", () => document.querySelectorAll("video").forEach(o => { if (o !== v) o.pause(); })));
+</script>
+</body></html>
