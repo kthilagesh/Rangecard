@@ -68,8 +68,8 @@ footer{text-align:center;color:var(--mu);font-size:14px;padding:0 0 40px}
 const V = [
   {t:"Range Card in 3 minutes", s:"English · Shooter app and coach app. Trial version.", n:"&#9654;", src:"range-card-app.mp4", p:"poster-app.jpg", open:true},
   {t:"Range Card · हिंदी में", s:"Hindi · शूटर ऐप और कोच ऐप। Trial version.", n:"&#9654;", src:"range-card-app-hindi.mp4", p:"poster-app-hi.jpg", open:true},
-  {t:"Read the electronic target screen", s:"English · Megalink screen photo to plotted shots, sighters, next series.", n:"&#9654;", src:"read-the-screen.mp4", p:"poster-screen.jpg", open:true},
-  {t:"स्क्रीन पढ़ें · हिंदी में", s:"Hindi · Megalink स्क्रीन की फ़ोटो से शॉट प्लॉट, साइटर, अगली सीरीज़।", n:"&#9654;", src:"read-the-screen-hindi.mp4", p:"poster-screen-hi.jpg", open:true}
+  {t:"Read the electronic target screen", s:"English · Megalink screen photo to plotted shots, sighters, next series.", n:"&#9654;", src:"read-the-screen.mp4?v=2", p:"poster-screen.jpg?v=2", open:true},
+  {t:"स्क्रीन पढ़ें · हिंदी में", s:"Hindi · Megalink स्क्रीन की फ़ोटो से शॉट प्लॉट, साइटर, अगली सीरीज़।", n:"&#9654;", src:"read-the-screen-hindi.mp4?v=2", p:"poster-screen-hi.jpg?v=2", open:true}
 ];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let me = null; try { me = JSON.parse(localStorage.getItem("rc-me") || "null"); } catch(e){}
