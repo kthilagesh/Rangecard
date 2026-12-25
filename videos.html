@@ -3,9 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Range Card · Videos</title>
-<meta name="description" content="Range Card in 3 minutes, in English and Hindi.">
+<meta name="description" content="Training videos and app guides, in English and Hindi.">
 <meta property="og:title" content="Range Card · Videos">
-<meta property="og:description" content="Range Card in 3 minutes, in English and Hindi.">
+<meta property="og:description" content="Training videos and app guides, in English and Hindi.">
 <meta property="og:image" content="https://kthilagesh.github.io/Rangecard/icon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0c1631">
@@ -38,6 +38,12 @@ ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
 .vw .ctl{position:absolute;left:0;right:0;bottom:0;height:48px;display:flex;align-items:center;gap:10px;padding:0 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font:600 13px "IBM Plex Sans",sans-serif}
 .vw .ctl button{background:none;border:0;color:#fff;font-size:18px;width:34px;height:34px;padding:0;cursor:pointer}
 .vw .ctl input{flex:1;accent-color:#ff7a4d}
+.vw.land{aspect-ratio:auto;max-width:100%;display:flex;flex-direction:column}
+.vw.land video{aspect-ratio:4/3;height:auto}
+.vw.land .ctl{position:static;flex:none;background:#05080f}
+.vw.land.fs video{flex:1;min-height:0;aspect-ratio:auto}
+.cat{font-size:28px;margin:8px 0 -4px;display:flex;align-items:center;gap:10px}
+.cat small{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.1em;background:var(--gold);color:#111a33;border-radius:6px;padding:2px 7px}
 .vw.fs{position:fixed;inset:0;max-width:none;width:100vw;height:100vh;height:100dvh;aspect-ratio:auto;border-radius:0;z-index:50}
 .lock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:9/16;max-width:360px;width:100%;align-self:center;border-radius:12px;background:#0c1631;color:#fff;text-align:center;padding:24px}
 .lock b{font-size:18px}.lock span{opacity:.8;font-size:14px}
@@ -46,7 +52,7 @@ footer{text-align:center;color:var(--mu);font-size:14px;padding:0 0 40px}
 <header><div class="wrap">
   <a href="./" style="color:#fff;font-size:15px;text-decoration:none;display:inline-block;margin-bottom:14px">← Back to Range Card</a>
   <div class="brand"><img src="apple-touch-icon.png" alt=""><div><div class="eyebrow">Shooter guide</div><h1>Range Card</h1></div></div>
-  <p>Watch the app overview and how to read the electronic target screen, in English or Hindi.</p>
+  <p>Training for your event, and guides to the app in English or Hindi.</p>
 </div></header>
 <main class="wrap">
   <section class="card">
@@ -66,7 +72,8 @@ footer{text-align:center;color:var(--mu);font-size:14px;padding:0 0 40px}
 <script>
 {
 const V = [
-  {t:"Range Card in 3 minutes", s:"English · Shooter app and coach app. Trial version.", n:"&#9654;", src:"range-card-app.mp4", p:"poster-app.jpg", open:true},
+  {c:"Training", t:"Prone breathing · INSAS iron sight, 300 m", s:"No sound. Three breaths, each smaller, then the natural pause, the shot and follow-through. Watch what the black does on the post.", n:"&#9654;", src:"prone-breathing-insas-300m.mp4", p:"poster-prone-breathing.jpg", open:true, land:true, only:"slow"},
+  {c:"App guides", t:"Range Card in 3 minutes", s:"English · Shooter app and coach app. Trial version.", n:"&#9654;", src:"range-card-app.mp4", p:"poster-app.jpg", open:true},
   {t:"Range Card · हिंदी में", s:"Hindi · शूटर ऐप और कोच ऐप। Trial version.", n:"&#9654;", src:"range-card-app-hindi.mp4", p:"poster-app-hi.jpg", open:true},
   {t:"Read the electronic target screen", s:"English · Megalink screen photo to plotted shots, sighters, next series.", n:"&#9654;", src:"read-the-screen.mp4?v=2", p:"poster-screen.jpg?v=2", open:true},
   {t:"स्क्रीन पढ़ें · हिंदी में", s:"Hindi · Megalink स्क्रीन की फ़ोटो से शॉट प्लॉट, साइटर, अगली सीरीज़।", n:"&#9654;", src:"read-the-screen-hindi.mp4?v=2", p:"poster-screen-hi.jpg?v=2", open:true}
@@ -76,11 +83,16 @@ let me = null; try { me = JSON.parse(localStorage.getItem("rc-me") || "null"); }
 const who = me && me.n ? `${me.n}${me.i ? " · ID " + me.i : ""}` : "Range Card · Maj K Thilagesh";
 const fmt = t => !isFinite(t) ? "0:00" : Math.floor(t/60) + ":" + String(Math.floor(t%60)).padStart(2,"0");
 const list = document.getElementById("list");
-list.innerHTML = V.map((v,i) => `<section class="card vid"><h2><span>${v.n}</span>${esc(v.t)}</h2>${v.s ? `<p class="mu">${esc(v.s)}</p>` : ""}
-  ${v.open || me ? `<div class="vw" data-i="${i}"><video playsinline webkit-playsinline preload="none" poster="${v.p}" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback noplaybackrate"></video>
+// Training videos for one event show only to shooters the coach has put in that event (it comes with his squad rank list)
+let ev = ""; try { ev = JSON.parse(JSON.parse(localStorage.getItem("rc-rank") || "null").j).ev || ""; } catch(e){}
+const evOk = o => !o || (o === "slow" && /^300m 3P · Slow/.test(ev)) || (o === "rapid" && /^300m 3P · Military Rapid/.test(ev));
+const CATS = [...new Set(V.filter(v => evOk(v.only)).map(v => v.c || "App guides"))];
+const NEWC = "Training";
+list.innerHTML = CATS.map(c => `<h2 class="cat">${esc(c)}${c === NEWC ? " <small>NEW</small>" : ""}</h2>` + V.map((v,i) => [v,i]).filter(([v]) => (v.c || "App guides") === c && evOk(v.only)).map(([v,i]) => `<section class="card vid"><h2><span>${v.n}</span>${esc(v.t)}</h2>${v.s ? `<p class="mu">${esc(v.s)}</p>` : ""}
+  ${v.open || me ? `<div class="vw${v.land ? " land" : ""}" data-i="${i}"><video playsinline webkit-playsinline preload="none" poster="${v.p}" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback noplaybackrate"></video>
         <div class="tap"></div><button class="big" aria-label="Play">▶</button>
     <div class="ctl"><button class="pp" aria-label="Play">▶</button><input type="range" min="0" max="1000" value="0" aria-label="Position"><span class="tm">0:00</span><button class="fsb" aria-label="Full screen">⤢</button></div></div>`
-  : `<div class="lock"><b>Open in Range Card</b><span>This video plays inside the Range Card app, after your coach approves you.</span></div>`}</section>`).join("");
+  : `<div class="lock"><b>Open in Range Card</b><span>This video plays inside the Range Card app, after your coach approves you.</span></div>`}</section>`).join("")).join("");
 const all = [...document.querySelectorAll(".vw")];
 all.forEach(w => {
   const v = w.querySelector("video"), pp = w.querySelector(".pp"), big = w.querySelector(".big"), rg = w.querySelector("input"), tm = w.querySelector(".tm");
