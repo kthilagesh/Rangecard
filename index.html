@@ -5,9 +5,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Range Card">
+<meta name="apple-mobile-web-app-title" content="BS Marksman">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Range Card Shooter App</title>
+<title>Blazing Sword Marksman</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -280,6 +280,8 @@ table.sq th button.sqh{all:unset;cursor:pointer;font:inherit;color:inherit;white
 header.top{background:linear-gradient(100deg,var(--hdr1),var(--hdr2));color:var(--hdr-ink);box-shadow:0 2px 0 var(--gold)}
 body::before{background:var(--hdr1)}
 .brand .emblem{flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.brand img.bsm{border-radius:9px}
+.brand b.bsmname{font-size:clamp(16px,4.6vw,22px);line-height:1.05}
 .brand small{opacity:.85}
 .pos{display:inline-flex;align-items:center;gap:3px;color:#fff}
 .pos::before{content:"";width:12px;height:12px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
@@ -392,8 +394,8 @@ label.btn{cursor:pointer}
 <header class="top">
   <div class="wrap">
     <button class="brand" id="homeBtn" aria-label="Back to squad">
-      <svg class="emblem" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#fff"/><circle cx="18" cy="18" r="14" fill="none" stroke="#f59e0b" stroke-width="2.5"/><circle cx="18" cy="18" r="10.5" fill="#111827"/><circle cx="18" cy="18" r="7" fill="none" stroke="#3b82f6" stroke-width="2"/><circle cx="18" cy="18" r="3.6" fill="none" stroke="#ec4899" stroke-width="2"/><circle cx="18" cy="18" r="1.4" fill="#ef4444"/><path d="M18 0v7M18 29v7M0 18h7M29 18h7" stroke="#ef4444" stroke-width="2"/></svg>
-      <span><b>Range Card</b><small>Rifle · 10m · 50m · 300m</small></span>
+      <img class="emblem bsm" src="apple-touch-icon.png" width="40" height="40" alt="" aria-hidden="true">
+      <span><b class="bsmname">Blazing Sword Marksman</b><small>Rifle · 10m · 50m · 300m</small></span>
     </button>
     <a class="btn" id="apprLink" href="approvals.html" hidden style="text-decoration:none">Approvals</a>
     <button class="primary" id="logBtn">+ Session</button>
@@ -475,8 +477,15 @@ function shGroup(sh){
 const grpRank = k => { const i = GRP_ORDER.indexOf(k); return k === "none" ? 99 : i < 0 ? 50 : i; };
 const dMon = d => { const t = new Date((d || "") + "T12:00:00"); return isNaN(t) ? "" : t.toLocaleDateString(undefined, {day: "numeric", month: "short"}); };
 // range results follow the shooter's event (also the ones already received)
+const sheetEv = s => { const c = String(s?.source?.comp || ""); return /\brapid\b/i.test(c) ? "rapid" : /\bslow\b/i.test(c) ? "slow" : ""; };   // event name the range operator typed on the sheet
 async function alignRangeEvents(){
   if (MODE !== "coach" || !state.db) return;
+  // a shooter whose event isn't set takes it from his newest Range Manager sheet that names Slow or Rapid ("Rapid Event" on the sheet = Military Rapid shooter)
+  for (const sh of state.shooters) {
+    if (sh.event300 === "slow" || sh.event300 === "rapid") continue;
+    const last = state.sessions.filter(x => x.shooterId === sh.id && x.source?.kind === "range" && discKey(x) === "300-3p" && sheetEv(x)).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || (b.rngAt || 0) - (a.rngAt || 0))[0];
+    if (last) { try { await state.db.collection("shooters").doc(sh.id).update({event300: sheetEv(last), updatedAt: Date.now()}); sh.event300 = sheetEv(last); } catch(e){} }
+  }
   for (const s of state.sessions.filter(x => x.source?.kind === "range" && discKey(x) === "300-3p")) {
     const sh = shooterById(s.shooterId); if (!sh) continue;
     const ev = shEv(sh); if (evOf(s) !== ev) { try { await state.db.collection("sessions").doc(s.id).update({event: ev, updatedAt: Date.now()}); } catch(e){} }
@@ -854,7 +863,7 @@ function sessionBlock(s, idx){
       ${filesBlock(s, false)}
       ${s.shooterRemarks ? `<div class="remark" style="border-color:var(--muted)"><div class="label">Shooter's notes</div>${esc(s.shooterRemarks)}</div>` : ""}
       <div class="row">${MODE === "coach" ? `<button class="primary" data-fb="${esc(s.id)}">${s.fbSentAt ? "Feedback ✓ sent" : s.coachRemarks ? "Send feedback" : "Feedback"}</button>` : `<button class="primary" data-send="${esc(s.id)}">${s.sentAt ? "Submit again" : "Submit to coach"}</button>`}<button data-resume="${esc(s.id)}">Continue entry</button><button data-edit="${esc(s.id)}">Edit</button><span class="spacer"></span><button class="danger" data-del="${esc(s.id)}">Delete</button></div>
-      ${MODE !== "coach" && s.sentAt ? `<div class="msg">Submit form opened ${esc(new Date(s.sentAt).toLocaleString(undefined,{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}))}. If you didn't tap Submit there, submit again.</div>` : ""}
+      ${MODE !== "coach" && s.sentAt && !(s.source?.kind === "range" && (s.updatedAt || 0) <= s.sentAt + 5000) ? `<div class="msg">Submit form opened ${esc(new Date(s.sentAt).toLocaleString(undefined,{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}))}. If you didn't tap Submit there, submit again.</div>` : ""}
     </div></details>`;
 }
 function askDeleteSession(btn){
@@ -2801,18 +2810,18 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 function showUpdateBar(){
   if (document.getElementById("updBar")) return;
   const b = document.createElement("button"); b.type = "button"; b.id = "updBar"; b.className = "updbar";
-  b.innerHTML = `<b>Range Card has been updated.</b><span>Tap here to load the new version. Save what you are entering first.</span>`;
+  b.innerHTML = `<b>${MODE === "coach" ? "RC Coach" : "BS Marksman"} has been updated.</b><span>Tap here to load the new version. Save what you are entering first.</span>`;
   b.onclick = () => location.reload(); document.body.appendChild(b);
 }
 /* ---- what's new: shown once after an update ---- */
-const APP_VERSION = "2026-12-25";   // What's new text version: change only when there is something to announce
-const APP_BUILD = 28;               // raise by 1 with every SHOOTER app publish (RC Coach compares against it); shooters' sessions report it to RC Coach
+const APP_VERSION = "2026-12-25b";   // What's new text version: change only when there is something to announce
+const APP_BUILD = 29;               // raise by 1 with every SHOOTER app publish (RC Coach compares against it); shooters' sessions report it to RC Coach
 // one line per change, shown once after an update (not to brand-new users)
 const WHATS_NEW = {
-  shooter: ["<b>Squad rank:</b> your place in your event's squad, from Range Manager match results (best score out of 600), now on your Today page. It updates by itself when new results come in.",
-            "Session types are now Live prac, Match, Grouping prac and Dry prac."],
-  coach:   ["<b>Squad rank in the shooters' app:</b> each shooter sees his event's merit list (the same as your Squad list) on his Today page. Hidden shooters are left out and don't get the list.",
-            "<b>Analysis</b> is split into Live prac, Grouping prac and Matches. Range results go by the shooter's ID on the sheet, even if the name is misspelt."]
+  shooter: ["<b>New name and icon: Blazing Sword Marksman.</b> Your records, results and squad rank are the same as before.",
+            "<b>Videos</b> now has new app guides in English and Hindi, and training videos for your event."],
+  coach:   ["<b>iPad and iPhone:</b> a shooter saved twice is joined into one. To connect a second device: Sync settings › Copy key on the first, then paste it on the second.",
+            "<b>Slow / Military Rapid</b> comes from the Range Manager sheet's event name when you haven't set it. The shooter app is now called <b>Blazing Sword Marksman</b> (BS Marksman on the home screen)."]
 };
 
 /* ---- coach analysis (RC Coach): fatigue, points lost, zero by position, flyers, sighters, match vs training, 10s, squad table, training load ---- */
@@ -3134,7 +3143,7 @@ function whatsNewCard(){
   const used = MODE === "coach" ? (state.sessions.length || state.shooters.length) : !!me();
   if (!seen && !used) { lsSet("rc-seen-ver", APP_VERSION); return ""; }      // new install: nothing to announce
   const items = WHATS_NEW[MODE === "coach" ? "coach" : "shooter"] || [];
-  return `<div class="card wncard" role="status"><div class="row"><h2>What's new</h2><span class="spacer"></span><span class="label">Range Card updated</span></div>
+  return `<div class="card wncard" role="status"><div class="row"><h2>What's new</h2><span class="spacer"></span><span class="label">${MODE === "coach" ? "RC Coach" : "App"} updated</span></div>
     <ul class="wnlist">${items.map(t => `<li>${t}</li>`).join("")}</ul>
     <div class="row">${MODE === "coach" ? "" : `<a class="btn" href="videos.html">Watch the videos</a>`}<span class="spacer"></span><button type="button" class="primary" data-wn>Got it</button></div></div>`;
 }
@@ -3834,10 +3843,14 @@ function openSyncSettings(){
       <li>On tally.so, open <b>Settings › API keys</b> and create a key.</li>
       <li>Copy it and paste it below. It stays on this phone only.</li></ol>
     <div class="field"><label for="ssKey">Tally API key</label><input id="ssKey" type="password" autocomplete="off" placeholder="${has ? "Saved · paste a new key to replace it" : "tly-…"}"></div>
-    <div class="row"><button class="primary" id="ssSave">Save and sync</button>${has ? `<button class="danger" id="ssDel">Remove key</button>` : ""}</div>
+    <div class="row"><button class="primary" id="ssSave">Save and sync</button>${has ? `<button id="ssCopy" type="button">Copy key</button><button class="danger" id="ssDel">Remove key</button>` : ""}</div>
+    ${has ? `<p class="muted" style="margin:0;font-size:14px">Copy key: to paste the same key on your other device (iPad / iPhone). Don't send it to anyone else.</p>` : ""}
     <p class="msg" style="margin:0">Form: Range Card · Submit session to coach. If this phone is lost, delete the key in Tally.</p>`);
   p.querySelector("#ssx").onclick = closeSheet;
-  p.querySelector("#ssSave").onclick = () => { const v = p.querySelector("#ssKey").value.trim(); if (v) lsSet(SYNC_KEY, v); if (!lsGet(SYNC_KEY)) return; closeSheet(); syncFromTally(true); };
+  p.querySelector("#ssSave").onclick = () => { const v = p.querySelector("#ssKey").value.trim(); if (v) { lsSet(SYNC_KEY, v); rngSwitch = false; rngAutoAt = 0; } if (!lsGet(SYNC_KEY)) return; closeSheet(); syncFromTally(true); if (v) fbAuto().then(ok => { if (state.ready && !$("#sheetRoot").innerHTML) route(); if (ok) { fetchRangeCoach(false); try { cloudSync(false); } catch(_){} } }); };
+  const cp = p.querySelector("#ssCopy"); if (cp) cp.onclick = async () => { const k = lsGet(SYNC_KEY) || ""; let ok = false;
+    try { await navigator.clipboard.writeText(k); ok = true; } catch(e){ try { const t = document.createElement("textarea"); t.value = k; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); ok = document.execCommand("copy"); t.remove(); } catch(_){} }
+    toast(ok ? "Key copied. Paste it on your other device: Range results › Tally key, or Sync settings." : "Couldn't copy on this device.", 4500); };
   const d = p.querySelector("#ssDel"); if (d) d.onclick = () => { lsSet(SYNC_KEY, null); lsSet(SYNC_LAST, null); closeSheet(); toast("Key removed"); };
 }
 function syncCard(){
@@ -3973,7 +3986,7 @@ function videosCard(){
   try { const m = me(); if (m) localStorage.setItem("rc-me", JSON.stringify({n: m.name || "", i: m.serviceNo || ""})); } catch(e){}
   return `<a class="card" href="videos.html" style="text-decoration:none;color:inherit;display:flex;flex-direction:row;align-items:center;gap:14px">
     <span aria-hidden="true" style="flex:none;width:48px;height:48px;border-radius:12px;background:var(--accent,#e4572e);color:#fff;display:grid;place-items:center;font-size:20px">▶</span>
-    <span style="flex:1;min-width:0"><b>Videos</b><br><span class="muted" style="font-size:14px">App overview and Read the screen, in English and Hindi</span></span>
+    <span style="flex:1;min-width:0"><b>Videos</b><br><span class="muted" style="font-size:14px">App guides and training videos</span></span>
     <span class="chip">Watch</span></a>`;
 }
 function wireFbCard(){
@@ -4164,6 +4177,13 @@ function fbAuto(){   // sign in by itself with the Tally key; true when signed i
   return rngAutoBusy;
 }
 async function fbSwitchToTally(oldPw){   // one time: sign in with the old password, then change it to the Tally-key password
+  const typed = String(oldPw || "").trim();
+  if (/^tly-/i.test(typed)) {   // the Tally key from the coach's other device: use it here too (both devices then share one key and one range login)
+    const b = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("RCFB|range-card|" + typed)));
+    try { await fbSignIn(FB_COACH, "Rc-" + btoa(String.fromCharCode(...b)).replace(/[^A-Za-z0-9]/g, "").slice(0, 32)); }
+    catch(e){ throw new Error(/wrong/.test(e.message) ? "That Tally key isn't the one your other device uses. On the device where range results work: Sync settings › Copy key, then paste it here." : e.message); }
+    lsSet(SYNC_KEY, typed); rngSwitch = false; return "key";
+  }
   const pw = await tallyPw(); if (!pw) throw new Error("Save your Tally key in Sync settings first.");
   await fbSignIn(FB_COACH, oldPw);
   const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:update?key=" + FB.key, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({idToken: fbA().id, password: pw, returnSecureToken: true})});
@@ -4226,7 +4246,7 @@ async function fetchRangeCoach(show){
       await state.db.collection("sessions").doc(id).set(rangeSession(j, sh.id, old)); old ? upd++ : added++; }
     for (const s of state.sessions) if (s.source?.kind === "range" && s.source.rid && !live.has(s.source.rid) && !s.coachRemarks && !s.feedback && !s.syncedAt) await state.db.collection("sessions").doc(s.id).delete();
     lsSet("rc-rng-at", String(Date.now()));
-    setTimeout(() => publishRanks(), 500);   // shooters' rank lists follow new results
+    setTimeout(async () => { try { await alignRangeEvents(); } catch(e){} publishRanks(); }, 500);   // the sheet's Slow/Rapid, then shooters' rank lists follow new results
     const msg = [sq !== null ? `Squad list sent to the range manager (${sq} shooters)` : "", added || upd ? `Range results: ${added} new${upd ? `, ${upd} updated` : ""}${unknown ? ` · ${unknown} for shooters not in your squad` : ""}` : show ? "No new range results" : ""].filter(Boolean).join(" · ");
     if (msg) toast(msg, 4000);
   } catch(e){ if (show) toast("Couldn't get range results: " + netErr(e), 3500); }
@@ -4425,6 +4445,38 @@ function wireReview(){
 /* RC Coach: shooters approved on the Approvals page join the squad at once (before their first session),
    so their range results can reach them. Matched by Shooter ID, so a later session from them files under the same shooter */
 let apprBusy = false;
+/* RC Coach: one shooter per Shooter ID. The iPad and the iPhone each made their own record for the same shooter before the backup joined them;
+   join such records: one record kept (the oldest, the same choice on both devices), his sessions moved to it, the newest edits win. */
+let shMergeBusy = false;
+async function mergeDupShooters(){
+  if (MODE !== "coach" || !state.ready || shMergeBusy) return 0;
+  const groups = new Map();
+  for (const sh of state.shooters) { const k = normId(sh.serviceNo); if (!k) continue; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(sh); }
+  const dups = [...groups.values()].filter(L => L.length > 1); if (!dups.length) return 0;
+  shMergeBusy = true; let n = 0;
+  try {
+    for (const L of dups) {
+      const keep = [...L].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0) || (a.id < b.id ? -1 : 1))[0];
+      const byNew = [...L].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)), newest = byNew[0];
+      const data = {};
+      for (const k of new Set(L.flatMap(x => Object.keys(x)))) {
+        if (k === "id") continue;
+        if (k === "hidden" || k === "event300") { if (newest[k] !== undefined) data[k] = newest[k]; continue; }   // the newest edit decides (an un-hidden shooter has no flag)
+        const src = byNew.find(x => x[k] !== undefined && x[k] !== null && x[k] !== ""); if (src) data[k] = src[k];
+      }
+      data.createdAt = Math.min(...L.map(x => x.createdAt || Date.now())); data.updatedAt = Date.now();
+      const others = L.filter(x => x.id !== keep.id);
+      for (const s of state.sessions.filter(s => others.some(o => o.id === s.shooterId)))
+        await state.db.collection("sessions").doc(s.id).update({shooterId: keep.id, updatedAt: Math.max(Date.now(), (s.updatedAt || 0) + 1)});
+      await state.db.collection("shooters").doc(keep.id).set(data);
+      for (const o of others) await state.db.collection("shooters").doc(o.id).delete();
+      n += others.length;
+    }
+  } catch(e){ console.warn("merge shooters", e); }
+  finally { shMergeBusy = false; }
+  if (n) { try { publishRanks(); } catch(e){} }
+  return n;
+}
 async function syncApproved(){
   if (MODE !== "coach" || apprBusy) return 0;
   if (!state.ready) { setTimeout(syncApproved, 500); return 0; }
@@ -4563,6 +4615,7 @@ async function cloudSyncOnce(show){
       clOutSet(o); if (approvedState().list.length) lsSet("rc-approved-at", String(Math.max(Number(lsGet("rc-approved-at")) || 0, 1)));
       lsSet(CL_INIT, "1");
     } else await cloudPull(tok, false);
+    if (await mergeDupShooters()) await new Promise(res => setTimeout(res, 300));
     const n = await cloudPush(tok);
     lsSet(CL_INFO, JSON.stringify({at: Date.now(), n: cache.shooters.size + cache.sessions.size, p: blobUrls.size}));
     if (show) toast(n ? `Backed up (${n} change${n === 1 ? "" : "s"})` : "Backed up · everything is up to date");
@@ -4639,10 +4692,11 @@ function rangeCard(){
   if (!a && !lsGet(SYNC_KEY)) return `<div class="card" style="gap:10px"><h2>Range results</h2>${intro}
     <p style="margin:0;font-size:14px">Range results use the Tally key. Save it in <b>Sync settings</b> and they connect by themselves.</p></div>`;
   if (!a && rngSwitch) return `<div class="card" style="gap:10px"><h2>Range results</h2>${intro}
-    <p style="margin:0;font-size:14px"><b>One-time switch.</b> Type the current range password once. Range results then connect with your Tally key on every device that has it, with no login.</p>
+    <p style="margin:0;font-size:14px"><b>This device's Tally key is not the one range results use.</b> Your iPad and iPhone need the <b>same</b> Tally key.</p>
+    <ol style="margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:4px"><li>On the device where range results work: <b>Sync settings › Copy key</b>.</li><li>Paste it below and tap <b>Connect</b>. No password needed.</li></ol>
     <form id="fbIn" class="fields"><input type="email" autocomplete="username" value="${FB_COACH}" hidden>
-      <div class="field full"><label for="fb-p">Current range password (last time)</label><input id="fb-p" type="password" autocomplete="current-password" required></div>
-      <div class="row"><button class="primary" type="submit">Switch to Tally key</button><button class="ghost" id="fbReset" type="button">Forgot it? Email a reset link</button></div><div class="err" id="fbErr" aria-live="polite"></div></form></div>`;
+      <div class="field full"><label for="fb-p">Tally key from your other device (or the current range password)</label><input id="fb-p" type="password" autocomplete="current-password" required></div>
+      <div class="row"><button class="primary" type="submit">Connect</button><button class="ghost" id="fbReset" type="button">Forgot it? Email a reset link</button></div><div class="err" id="fbErr" aria-live="polite"></div></form></div>`;
   if (!a) { if (Date.now() - rngAutoAt > 60000) { rngAutoAt = Date.now(); setTimeout(() => fetchRangeCoach(false), 50); } return `<div class="card" style="gap:10px"><h2>Range results</h2>${intro}
     <p class="muted" style="margin:0;font-size:14px">${navigator.onLine ? "Connecting with your Tally key…" : "Connects with your Tally key when there is internet."}</p></div>`; }
   return `<div class="card" style="gap:10px"><div class="row"><h2>Range results</h2><span class="spacer"></span><span class="label" id="rngInfo">${esc(rngInfo())}</span></div>
@@ -4652,7 +4706,7 @@ function rangeCard(){
 }
 function wireRangeCard(){
   const f = $("#fbIn"); if (f) f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector("button"); b.disabled = true; $("#fbErr").textContent = "";
-    try { await fbSwitchToTally($("#fb-p").value); toast("Done. Range results now use the Tally key"); route(); fetchRangeCoach(true); } catch(x){ $("#fbErr").textContent = x.message; b.disabled = false; } };
+    try { const how = await fbSwitchToTally($("#fb-p").value); toast(how === "key" ? "Connected. This device now uses the same Tally key" : "Done. Range results now use the Tally key", 4000); route(); fetchRangeCoach(true); try { cloudSync && cloudSync(false); } catch(_){} } catch(x){ $("#fbErr").textContent = x.message; b.disabled = false; } };
   const rs = $("#fbReset"); if (rs) rs.onclick = async () => { rs.disabled = true; try { await fbResetMail(); toast("Reset link sent to " + FB_COACH + ". Set a password, then type it here.", 5000); } catch(x){ toast("Couldn't send: " + netErr(x), 3500); rs.disabled = false; } };
   const g = $("#rngGet"); if (g) g.onclick = () => fetchRangeCoach(true);
   const q = $("#rngSquad"); if (q) q.onclick = async () => {
@@ -4669,20 +4723,20 @@ function installCard(where){   // where: join | today | me
   if (MODE !== "shooter" || isStandalone() || isIOS() || !isAndroid()) return `<div id="instCard" data-where="${where}" hidden></div>`;   // Android only: iPhone and iPad install from Safari as before
   if (where === "today" && Date.now() - (Number(lsGet("rc-inst-later")) || 0) < 7 * 864e5) return `<div id="instCard" data-where="${where}" hidden></div>`;
   const later = where === "today" ? `<button class="ghost" type="button" id="instLater">Not now</button>` : "";
-  const head = `<div class="row" style="gap:12px;align-items:center"><img src="icon-192.png" alt="" width="44" height="44" style="border-radius:10px;flex:none"><div style="flex:1;min-width:0"><b style="font-size:17px">Install Range Card</b><br><span class="muted" style="font-size:14px">Opens like an app from your home screen and works without internet.</span></div></div>`;
+  const head = `<div class="row" style="gap:12px;align-items:center"><img src="icon-192.png" alt="" width="44" height="44" style="border-radius:10px;flex:none"><div style="flex:1;min-width:0"><b style="font-size:17px">Install BS Marksman</b><br><span class="muted" style="font-size:14px">Opens like an app from your home screen and works without internet.</span></div></div>`;
   let body;
-  if (!installEvt && lsGet("rc-installed") && !isIOS()) return `<div class="card instcard" id="instCard" data-where="${where}" style="gap:6px;border-color:var(--good)"><b style="font-size:16px">✓ Range Card is installed</b><span style="font-size:14px">Close this browser and open <b>Range Card</b> from the icon on your home screen. Use it from there from now on.</span></div>`;
+  if (!installEvt && lsGet("rc-installed") && !isIOS()) return `<div class="card instcard" id="instCard" data-where="${where}" style="gap:6px;border-color:var(--good)"><b style="font-size:16px">✓ BS Marksman is installed</b><span style="font-size:14px">Close this browser and open <b>BS Marksman</b> from the icon on your home screen. Use it from there from now on.</span></div>`;
   if (installEvt) body = `<div class="row"><button class="primary big" type="button" id="instGo" style="flex:1">Install</button>${later}</div>`;
   else if (/SamsungBrowser/i.test(navigator.userAgent)) body = `<ol class="inststeps">
       <li>Tap <b>☰</b> at the bottom right.</li>
       <li>Tap <b>Add page to</b> › <b>Home screen</b> (or <b>Install</b>), then <b>Add</b>.</li>
-      <li>Open <b>Range Card</b> from its new icon.</li></ol>
-      <p class="muted" style="margin:0;font-size:13px"><b>Already installed?</b> Open Range Card from its icon.</p>${later ? `<div class="row">${later}</div>` : ""}`;
+      <li>Open <b>BS Marksman</b> from its new icon.</li></ol>
+      <p class="muted" style="margin:0;font-size:13px"><b>Already installed?</b> Open BS Marksman from its icon.</p>${later ? `<div class="row">${later}</div>` : ""}`;
   else body = `<ol class="inststeps">
       <li>In <b>Chrome</b>, tap <b>⋮</b> at the top right.</li>
       <li>Tap <b>Install app</b> (on some phones <b>Install and create shortcut</b> or <b>Add to Home screen</b>), then <b>Install</b>.</li>
-      <li>Open <b>Range Card</b> from its new icon.</li></ol>
-      <p class="muted" style="margin:0;font-size:13px"><b>Opened from WhatsApp?</b> Tap ⋮ › <b>Open in Chrome</b> first.<br><b>Says it can't install?</b> (Vivo, Oppo, Realme, Xiaomi) Phone Settings › Apps › Chrome › Permissions › allow <b>Home screen shortcuts</b>, then try again.<br><b>Says "This app cannot be installed"?</b> Tap <b>Create shortcut</b> instead. It works the same, with the same records, and opens in Chrome.<br><b>Already installed?</b> Open Range Card from its icon.</p>
+      <li>Open <b>BS Marksman</b> from its new icon.</li></ol>
+      <p class="muted" style="margin:0;font-size:13px"><b>Opened from WhatsApp?</b> Tap ⋮ › <b>Open in Chrome</b> first.<br><b>Says it can't install?</b> (Vivo, Oppo, Realme, Xiaomi) Phone Settings › Apps › Chrome › Permissions › allow <b>Home screen shortcuts</b>, then try again.<br><b>Says "This app cannot be installed"?</b> Tap <b>Create shortcut</b> instead. It works the same, with the same records, and opens in Chrome.<br><b>Already installed?</b> Open BS Marksman from its icon.</p>
       ${later ? `<div class="row">${later}</div>` : ""}`;
   return `<div class="card instcard" id="instCard" data-where="${where}" style="gap:10px">${head}${body}</div>`;
 }
@@ -4710,7 +4764,7 @@ route();
   state.ready = true; route(); checkFbHash();
   if (MODE === "coach") { window.addEventListener("online", () => syncFromTally(false)); setTimeout(() => syncFromTally(false), 1500); setTimeout(() => autoReadAll(), 4000); }
   if (MODE === "coach") setTimeout(() => alignRangeEvents(), 6000);
-  if (MODE === "coach") { syncApproved(); document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncApproved(); cloudSync(false); } });
+  if (MODE === "coach") { setTimeout(mergeDupShooters, 1200); syncApproved(); document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncApproved(); cloudSync(false); } });
     setTimeout(() => cloudSync(false), 3500); window.addEventListener("online", () => cloudSync(false)); }
   const rngGo = () => MODE === "coach" ? fetchRangeCoach(false) : fetchRangeShooter(false);
   setTimeout(rngGo, MODE === "coach" ? 2500 : 1500); window.addEventListener("online", rngGo);
