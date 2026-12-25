@@ -50,7 +50,7 @@ ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
 footer{text-align:center;color:var(--mu);font-size:14px;padding:0 0 40px}
 </style></head><body oncontextmenu="return false">
 <header><div class="wrap">
-  <a href="./" style="color:#fff;font-size:15px;text-decoration:none;display:inline-block;margin-bottom:14px">← Back to Range Card</a>
+  <a href="./" id="backLink" style="color:#fff;font:600 16px/1 inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 6px;margin-bottom:10px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(255,255,255,.08)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</a>
   <div class="brand"><img src="apple-touch-icon.png" alt=""><div><div class="eyebrow">Shooter guide</div><h1>Range Card</h1></div></div>
   <p>Training for your event, and guides to the app in English or Hindi.</p>
 </div></header>
@@ -79,12 +79,14 @@ const V = [
   {t:"स्क्रीन पढ़ें · हिंदी में", s:"Hindi · लाइव कैमरा गाइड, शॉट प्लॉट, साइटर, अगली सीरीज़।", n:"&#9654;", src:"read-the-screen-hindi.mp4?v=3", p:"poster-screen-hi.jpg?v=3", open:true}
 ];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let me = null; try { me = JSON.parse(localStorage.getItem("rc-me") || "null"); } catch(e){}
+const DEMO = /[?&]demo=1/.test(location.search), LS = k => { try { return localStorage.getItem((DEMO ? "bsm-demo:" : "") + k); } catch(e){ return null; } };   // the demo keeps its own data
+if (DEMO) document.getElementById("backLink").href = "demo.html";
+let me = null; try { me = JSON.parse(LS("rc-me") || "null"); } catch(e){}
 const who = me && me.n ? `${me.n}${me.i ? " · ID " + me.i : ""}` : "Range Card · Maj K Thilagesh";
 const fmt = t => !isFinite(t) ? "0:00" : Math.floor(t/60) + ":" + String(Math.floor(t%60)).padStart(2,"0");
 const list = document.getElementById("list");
 // Training videos for one event show only to shooters the coach has put in that event (it comes with his squad rank list)
-let ev = ""; try { ev = JSON.parse(JSON.parse(localStorage.getItem("rc-rank") || "null").j).ev || ""; } catch(e){}
+let ev = ""; try { ev = JSON.parse(JSON.parse(LS("rc-rank") || "null").j).ev || ""; } catch(e){}
 const evOk = o => !o || (o === "slow" && /^300m 3P · Slow/.test(ev)) || (o === "rapid" && /^300m 3P · Military Rapid/.test(ev));
 const CATS = [...new Set(V.filter(v => evOk(v.only)).map(v => v.c || "App guides"))];
 const NEWC = "Training";
