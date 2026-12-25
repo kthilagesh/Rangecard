@@ -88,6 +88,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .posbar .fill{height:100%;border-radius:5px}
 .chartbox{overflow-x:auto}
 .chartbox svg{display:block;width:100%;height:auto;min-width:320px}
+#trCard .chartbox{overflow:visible}#trCard .chartbox svg{min-width:0}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 .legend i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
 
@@ -165,7 +166,15 @@ table.series tr.grand td{font-weight:700;background:var(--soft)}
 .anal{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.4}.anal .pos{font-size:11px}
 .anat{width:100%;border-collapse:collapse;font-size:13.5px}.anat th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:left;padding:6px 6px;border-bottom:1px solid var(--line)}
 .anat td{padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}.anat td.num,.anat th:not(:first-child){text-align:right}.anat.sq td:nth-child(2),.anat.sq th:nth-child(2){text-align:left}
-.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.anat td small{font-size:11px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* squad table and training load: rank and name stay put when the table slides sideways */
+.anat.sq{border-collapse:separate;border-spacing:0}
+.anat.sq th:first-child,.anat.sq td:first-child,.anat.sq.rk th:nth-child(2),.anat.sq.rk td:nth-child(2){position:sticky;left:0;z-index:1;background:var(--surface)}
+.anat.sq.rk th:first-child,.anat.sq.rk td:first-child{box-sizing:border-box;width:2em;min-width:2em;max-width:2em}
+.anat.sq.rk th:nth-child(2),.anat.sq.rk td:nth-child(2){left:2em}
+.anat.sq:not(.rk) td:first-child,.anat.sq.rk td:nth-child(2){white-space:normal;min-width:8em;max-width:10.5em;line-height:1.25;text-align:left}
+.anat.sq:not(.rk) td:first-child *,.anat.sq.rk td:nth-child(2) *{text-align:left}
+.anat.sq:not(.rk) th:first-child,.anat.sq:not(.rk) td:first-child,.anat.sq.rk th:nth-child(2),.anat.sq.rk td:nth-child(2){box-shadow:inset -1px 0 0 var(--line)}.anat td small{font-size:11px}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .zerow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.zerosvg{width:180px!important;flex:0 0 auto;background:var(--surface);border-radius:50%}
 .okt{color:var(--good);font-weight:600}.warnt{color:var(--crit)}.amber{color:var(--warn);font-weight:600}
@@ -219,6 +228,28 @@ textarea{min-height:72px;resize:vertical}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{flex:1;border:0;border-radius:0;justify-content:center;border-left:1px solid var(--line)}
 .seg button:first-child{border-left:0}
+.list .grph{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font:600 12px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--soft);border-bottom:1px solid var(--line)}
+.list .item .mrk{display:inline-block;min-width:1.6em;margin-right:6px;font:600 .8em "IBM Plex Mono",monospace;color:var(--muted);vertical-align:1px}
+.list .grph span{font-family:"IBM Plex Mono",monospace;font-size:12px}
+.stline{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.stchip::after,table.sq th button.sqh::after{content:"";position:absolute;inset:-6px -3px}   /* bigger tap area, same look */
+table.sq th button.sqh.sqh{position:relative;display:inline-block}
+.stchip{font-size:13px;padding:6px 10px;min-height:34px;position:relative;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:500}
+.stchip.ok{color:var(--good);border-color:color-mix(in srgb,var(--good) 35%,var(--line))}
+.stchip.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,var(--line));background:color-mix(in srgb,var(--warn) 8%,var(--surface));font-weight:600}
+.sqtabs{display:flex;width:100%;margin:0 0 14px}.sqtabs button{flex:1;padding:10px 6px;font-weight:600}.sqtabs .tdot{color:var(--warn);font-size:11px;vertical-align:2px}
+details.card.fold{display:block;padding:0}
+details.card.fold>summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:14px 16px;cursor:pointer;min-height:52px}
+details.card.fold>summary::-webkit-details-marker{display:none}
+details.card.fold>summary h2{margin:0;flex:1 1 auto}
+details.card.fold>summary .label{order:3;flex-basis:100%;margin:0}
+details.card.fold>summary .chev{order:2;width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .15s}
+details.card.fold[open]>summary .chev{transform:rotate(-135deg);margin-top:4px}
+details.card.fold>.foldin{display:flex;flex-direction:column;gap:10px;padding:0 16px 16px}
+.trf{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.trf .seg button{padding:8px 10px;font-size:14px;white-space:nowrap}.trf select{min-height:40px}
+.trinfo{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+details.sess.flash{animation:trflash 1.6s ease-out}@keyframes trflash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+table.sq th button.sqh{all:unset;cursor:pointer;font:inherit;color:inherit;white-space:nowrap}table.sq th button.sqh:focus-visible{outline:2px solid var(--accent)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .scoregrid{display:grid;gap:8px}
 .scoregrid .sr{display:grid;grid-template-columns:28px repeat(var(--n),minmax(0,1fr)) 56px 64px;gap:6px;align-items:center}
@@ -379,6 +410,32 @@ const SPR = [3,5,10,20];
 const EVENTS = {slow:"3P Slow Event", rapid:"3P Military Rapid Event"};
 const evOf = s => s?.event === "rapid" ? "rapid" : "slow";
 const evShort = s => evOf(s) === "rapid" ? "Mil Rapid" : "Slow";
+// a shooter fires either the Slow or the Military Rapid 300m 3P event: set in his details, else worked out from his own sessions (range sheets don't say)
+function shEv(sh){
+  if (sh?.event300 === "slow" || sh?.event300 === "rapid") return sh.event300;
+  const L = state.sessions.filter(s => s.shooterId === sh?.id && discKey(s) === "300-3p" && s.source?.kind !== "range" && !isDry(s));
+  return L.filter(s => evOf(s) === "rapid").length > L.length / 2 ? "rapid" : "slow";
+}
+const GRP_ORDER = ["300-3p:slow", "300-3p:rapid", "300pr", "50-3p", "50pr", "10ar"];
+const grpKey = s => { if (discKey(s) !== "300-3p") return discKey(s); const e = shooterById(s.shooterId)?.event300; return "300-3p:" + (e === "slow" || e === "rapid" ? e : evOf(s)); };   // the coach's setting decides for all his 300m sessions
+const grpLabel = k => k === "300-3p:slow" ? "300m 3P · Slow event" : k === "300-3p:rapid" ? "300m 3P · Military Rapid event" : k === "none" ? "No sessions yet" : (DISC[k]?.name || k);
+const grpShort = k => k === "300-3p:slow" ? "300m 3P · Slow" : k === "300-3p:rapid" ? "300m 3P · Mil Rapid" : (DISC[k]?.short || k);
+function shGroup(sh){
+  if (sh?.event300 === "slow" || sh?.event300 === "rapid") return "300-3p:" + sh.event300;
+  const cnt = {}; for (const s of state.sessions) if (s.shooterId === sh.id && !isDry(s)) cnt[discKey(s)] = (cnt[discKey(s)] || 0) + 1;
+  const top = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
+  return !top ? "none" : top === "300-3p" ? "300-3p:" + shEv(sh) : top;
+}
+const grpRank = k => { const i = GRP_ORDER.indexOf(k); return k === "none" ? 99 : i < 0 ? 50 : i; };
+const dMon = d => { const t = new Date((d || "") + "T12:00:00"); return isNaN(t) ? "" : t.toLocaleDateString(undefined, {day: "numeric", month: "short"}); };
+// range results follow the shooter's event (also the ones already received)
+async function alignRangeEvents(){
+  if (MODE !== "coach" || !state.db) return;
+  for (const s of state.sessions.filter(x => x.source?.kind === "range" && discKey(x) === "300-3p")) {
+    const sh = shooterById(s.shooterId); if (!sh) continue;
+    const ev = shEv(sh); if (evOf(s) !== ev) { try { await state.db.collection("sessions").doc(s.id).update({event: ev, updatedAt: Date.now()}); } catch(e){} }
+  }
+}
 
 const sprOf = s => SPR.includes(Number(s?.spr)) ? Number(s.spr) : 10;
 const seriesN = s => Math.max(1, Math.ceil(perPosOf(s) / sprOf(s)));
@@ -490,19 +547,35 @@ function renderSquad(){
   const appOf = id => { const sub = state.sessions.filter(s => s.shooterId === id && s.syncedAt);
     if (!sub.length) return null; const l = sub.reduce((a,b) => (b.updatedAt||0) > (a.updatedAt||0) ? b : a); return {av: Number(l.av) || 0, at: l.updatedAt}; };
   const appChip = id => { const a = appOf(id); if (!a) return "";
-    return a.av >= APP_BUILD ? ` · <span class="appv ok">✓ App up to date</span>` : ` · <span class="appv old">Old app · last sent ${esc(fmtDate(new Date(a.at).toISOString().slice(0,10)))}</span>`; };
+    return a.av >= APP_BUILD ? ` · <span class="appv ok">✓ App up to date</span>` : ` · <span class="appv old">Old app</span>`; };
   const appStats = (() => { let up = 0, old = 0, none = 0; for (const sh of shooters) { const a = appOf(sh.id); if (!a) none++; else if (a.av >= APP_BUILD) up++; else old++; } return {up, old, none}; })();
-  let rows = shooters.map(sh => {
-    const ss = sessionsFor(sh.id); const last = ss.find(x => !noScore(x)); const lc = last ? calc(last) : null;
+  const scoredS = x => !noScore(x) && calc(x).avg !== null;   // a session saved without any scores doesn't count as 0
+  const lastIn = sh => sessionsFor(sh.id).find(scoredS) || null;
+  // merit: only Match results uploaded by the Range Manager count (not sessions typed by the shooter or the coach);
+  // his BEST match total (out of 600) in his own event; same total → more inner tens (X); then the more recent
+  const relN = x => parseInt(String(x.source?.relay || "").replace(/\D/g, ""), 10) || 0;
+  const mOrd = (a, b) => b.c.total - a.c.total || (b.c.x || 0) - (a.c.x || 0) || String(b.s.date || "").localeCompare(String(a.s.date || "")) || relN(b.s) - relN(a.s);
+  const bestMatch = (sh, g) => sessionsFor(sh.id).filter(x => x.source?.kind === "range" && x.kind === "Match" && scoredS(x) && grpKey(x) === g)
+    .map(s => ({s, c: calc(s)})).sort(mOrd)[0]?.s || null;
+  const rowOf = (sh, rank, g) => {
+    const ss = sessionsFor(sh.id); const last = g ? bestMatch(sh, g) : lastIn(sh); const lc = last ? calc(last) : null;
     const best = ss.reduce((m,s)=>{const c=calc(s); return c.avg!==null && (m===null || c.avg>m.avg) ? c : m;}, null);
     return `<button class="item" data-go="${esc(sh.id)}">
-      <span class="name">${esc(shooterLabel(sh))}</span>
-      <span class="score">${lc ? `<b>${fmtNum(lc.total)}</b><span class="label">last · of ${lc.max}</span>` : ss.length ? `<b>${ss.length}</b><span class="label">session${ss.length === 1 ? "" : "s"} · no score</span>` : `<span class="label">No sessions</span>`}</span>
-      <span class="sub">${sh.approved ? "" : `<b style="color:var(--warn)">Awaiting approval</b> · `}${sh.serviceNo ? "ID " + esc(sh.serviceNo) : "No ID"} · ${ss.length} session${ss.length===1?"":"s"}${best ? ` · best avg <span class="num">${best.avg.toFixed(2)}</span>/shot` : ""}${MODE === "coach" ? appChip(sh.id) : ""}</span>
+      <span class="name">${rank ? `<span class="mrk">${rank}</span>` : ""}${esc(shooterLabel(sh))}</span>
+      <span class="score">${lc ? `<b>${fmtNum(lc.total)}</b><span class="label">${g ? `best · ${esc(dMon(last.date))}<br>of ${lc.max}` : `last · of ${lc.max}`}</span>` : g && ss.length ? `<span class="label">No range match yet</span>` : ss.length ? `<b>${ss.length}</b><span class="label">session${ss.length === 1 ? "" : "s"} · no score</span>` : `<span class="label">No sessions</span>`}</span>
+      <span class="sub">${sh.approved ? "" : `<b style="color:var(--warn)">Awaiting approval</b> · `}${ss[0]?.date ? `<b>Last ${esc(dMon(ss[0].date))}</b> · ` : ""}${sh.serviceNo ? "ID " + esc(sh.serviceNo) : "No ID"} · ${ss.length} session${ss.length===1?"":"s"}${best ? ` · best avg <span class="num">${best.avg.toFixed(2)}</span>/shot` : ""}${MODE === "coach" ? appChip(sh.id) : ""}</span>
     </button>`;
-  }).join("");
-  v.innerHTML = whatsNewCard() + `
-    <div class="hero">
+  };
+  let rows;
+  if (MODE === "coach") { const by = {}; for (const sh of shooters) (by[shGroup(sh)] = by[shGroup(sh)] || []).push(sh);
+    rows = Object.keys(by).sort((a, b) => grpRank(a) - grpRank(b) || a.localeCompare(b)).map(k => {
+      // merit order: highest best range Match total first (out of 600); same total → more X; no range match yet → at the end, A to Z
+      const L = by[k].map(sh => { const l = bestMatch(sh, k), c = l ? calc(l) : null; return {sh, l, c, t: c ? c.total : null}; });
+      L.sort((a, b) => (a.t === null) - (b.t === null) || (a.t !== null && mOrd({s: a.l, c: a.c}, {s: b.l, c: b.c})) || (a.sh.name || "").localeCompare(b.sh.name || ""));
+      let r = 0;
+      return `<div class="grph">${esc(grpLabel(k))}<span>${by[k].length}</span></div>` + L.map(x => rowOf(x.sh, x.t !== null ? ++r : 0, k)).join(""); }).join(""); }
+  else rows = shooters.map(sh => rowOf(sh)).join("");
+  const P_HERO = `<div class="hero">
       <div class="eyebrow">${MODE === "coach" ? "Coach app" : "Shooter app"} · Rifle 10m · 50m · 300m</div>
       <h1>Squad</h1>
       <div class="coachcard">
@@ -514,34 +587,40 @@ function renderSquad(){
       </div>
       <div style="font-size:14px;opacity:.9;max-width:52ch">${MODE === "coach" ? "Your squad record: shooter submissions arrive here, and you can log sessions for any shooter." : "Log every session, score your targets and submit them to your coach."}</div>
       <div class="positions"><span class="pchip"><span class="dot" style="background:#f59e0b;color:#1f1300"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="6" r="2.2"/><path d="M8 8.5l1 6.5M9 15h5.5v7M9 15l-3.5 7h-2.5M8.5 10.5l5 0.5M3 11.5l19-1.6"/></svg></span>Kneeling</span><span class="pchip"><span class="dot" style="background:#3b82f6;color:#fff"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="13" r="2.2"/><path d="M7 15.2l10 2.6M17 17.8l5 1.2M17 17.8l4.5-0.6M6.5 12.5l4.5-1.5M1.5 11.8l15-3"/></svg></span>Prone</span><span class="pchip"><span class="dot" style="background:#ec4899;color:#fff"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="4" r="2.2"/><path d="M9 6.5v8.5M9 15l-2.5 7M9 15l2.5 7M9 8.5l5 1M3 8.8l19-1.6"/></svg></span>Standing</span></div>
-    </div>
-    <div class="row"><span class="spacer"></span><button id="addShooter">+ Shooter</button></div>
-    <div class="strip">
+    </div>`;
+  const P_ADD = `<div class="row"><span class="spacer"></span><button id="addShooter">+ Shooter</button></div>`, P_STRIP = `<div class="strip">
       <div><div class="label">Shooters</div><div class="v">${state.shooters.length}</div></div>
       <div><div class="label">Sessions this month</div><div class="v">${thisMonth}</div></div>
       <div><div class="label">Target photos</div><div class="v">${photos}</div></div>
-    </div>
-    ${MODE === "coach" ? syncCard() + rangeCard() + cloudCard() : unsentBanner()}
-    ${MODE === "coach" && shooters.length ? `<div class="appsum"><b>App version</b> · <span class="appv ok">${appStats.up} up to date</span> · <span class="appv old">${appStats.old} on an old app</span> · ${appStats.none} not submitted yet<br><span class="muted">From each shooter's last submitted session. A shooter shows as up to date after they submit once from the new version.</span></div>` : ""}
-    ${shooters.length ? `<div class="list">${rows}</div>` : `
+    </div>`;
+  const P_LIST = `${shooters.length ? `<div class="list">${rows}</div>` : `
       <div class="card">
         <h2>Start the record</h2>
         <p class="muted" style="margin:0">Add each shooter once. Then log every 300m 3P session against them: series scores for kneeling, prone and standing, inner tens, conditions, coach remarks and a photo of each target card. Scores, trends and photos build up shooter-wise.</p>
         <div><button class="primary" id="addFirst">Add first shooter</button></div>
-      </div>`}
-    ${squadAnalysis(shooters)}
-    ${state.shooters.length ? `<button class="quick" id="quickPlot">${quickTarget()}<span><b>Plot shots now</b><span class="muted" style="font-size:14px">Tap where each shot hit on the target. Score and group size work out as you go.</span></span></button>` : ""}
-    <div class="card" style="gap:8px">
+      </div>`}`;
+  const P_QUICK = `${state.shooters.length ? `<button class="quick" id="quickPlot">${quickTarget()}<span><b>Plot shots now</b><span class="muted" style="font-size:14px">Tap where each shot hit on the target. Score and group size work out as you go.</span></span></button>` : ""}`, P_INST = `<div class="card" style="gap:8px">
       ${MODE === "coach" ? `<h2 style="font-size:17px">Install</h2><p style="margin:0;font-size:14px">Add Range Card Coach to your home screen so it opens like an app and works offline.</p>` : `<h2 style="font-size:17px">How to send your scores</h2>
       <p style="margin:0;font-size:14px">Open a session, tap <b>Submit to coach</b>, then tap <b>Submit to coach</b> again on the form. That's all. Your coach gets it automatically.</p>`}
       <div class="row"><button id="instBtn" class="primary" hidden>Install app</button></div>
-    </div>
-    <details class="more"><summary>More: export, emergency backup</summary>
+    </div>`, P_MORE = `<details class="more"><summary>More: export, emergency backup</summary>
       <div style="display:flex;flex-direction:column;gap:10px;padding-top:10px">
         <p class="muted" style="margin:0;font-size:13px">Only needed if you change phones or your coach asks for a file. Sessions you've submitted are already safe with your coach.</p>
         <div class="row"><button id="bkOut">Emergency backup</button><label class="btn" for="bkIn">Restore</label><input id="bkIn" type="file" accept="application/json,.json" hidden><button id="csvBtn">Export CSV</button></div>
       </div>
     </details>`;
+  if (MODE === "coach") {
+    const st = coachStatus(shooters, appStats), sqt = ["squad","analysis","setup"].includes(sqTab) ? sqTab : "squad";
+    const tabs = `<div class="seg sqtabs" role="tablist">${[["squad","Squad"],["analysis","Analysis"],["setup","Setup"]].map(([k,t]) => `<button type="button" role="tab" data-sqtab="${k}" aria-selected="${sqt === k}" aria-pressed="${sqt === k}">${t}${k === "setup" && st.warn ? ' <span class="tdot" aria-label="needs attention">●</span>' : ""}</button>`).join("")}</div>`;
+    const body = sqt === "analysis" ? (squadAnalysis(shooters) || `<div class="card"><p class="muted" style="margin:0">The squad table and training load appear here once shooters have scored sessions.</p></div>`)
+      : sqt === "setup" ? foldCard("sync", syncCard(), !lsGet(SYNC_KEY)) + foldCard("range", rangeCard(), st.rangeAct) + foldCard("backup", cloudCard(), st.backupAct) + appCard(shooters, appStats, appOf) + P_INST + P_MORE
+      : P_HERO + P_ADD + P_STRIP + P_LIST + P_QUICK;
+    v.innerHTML = whatsNewCard() + st.html + tabs + body;
+    v.querySelectorAll("[data-sqtab]").forEach(b => b.onclick = () => { sqTab = b.dataset.sqtab; lsSet("rc-sq-tab", sqTab); route(); window.scrollTo(0, 0); });
+    v.querySelectorAll("[data-stgo]").forEach(b => b.onclick = () => { const k = b.dataset.stgo; sqTab = "setup"; lsSet("rc-sq-tab", sqTab); foldOpen[k] = true; route();
+      const d = document.getElementById("fd-" + k); if (d) { d.open = true; d.scrollIntoView({block: "start"}); window.scrollBy(0, -80); } });
+    v.querySelectorAll("details.fold > summary").forEach(sm => sm.addEventListener("click", () => { const d = sm.parentElement; foldOpen[d.id.slice(3)] = !d.open; }));   // only the coach's own taps are remembered
+  } else v.innerHTML = whatsNewCard() + P_HERO + P_ADD + P_STRIP + unsentBanner() + P_LIST + squadAnalysis(shooters) + P_QUICK + P_INST + P_MORE;
   v.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { location.hash = "shooter-" + b.dataset.go; });
   wireSquadAnalysis(v);
   const a = $("#addShooter"); if (a) a.onclick = () => openShooterForm();
@@ -597,11 +676,11 @@ function renderShooter(id){
       </div>
       <p class="label" style="margin:0">Bar scale 7.0 – 10.0${PL.length > 1 ? " · " + weakest(posAvg) : ""}</p>
     </div>
-    <div class="card">
+    ${MODE === "coach" ? `<div class="card" id="trCard">${coachTrend(sh, scored, PL)}</div>` : `<div class="card">
       <div class="row"><h2>Trend</h2><span class="spacer"></span><span class="label">avg per shot · last ${Math.min(calcs.length,15)}</span></div>
       <div class="chartbox">${trendChart(scored.slice(0,15).reverse())}</div>
       <div class="legend">${PL.map(([k,n,c])=>`<span><i style="background:var(${c})"></i>${n}</span>`).join("")}<span><i style="background:var(--ink);height:2px"></i>Overall</span></div>
-    </div>` : "";
+    </div>`}` : "";
   const sessionsHtml = `<div class="row"><h2>Sessions</h2><span class="spacer"></span><button id="logHere">+ Log session</button></div>
     ${ss.length ? `<div class="list" id="sessList">${ss.map(sessionBlock).join("")}</div>` :
       `<div class="notice">No sessions yet. Tap <b>Log</b> to record the first one.</div>`}`;
@@ -650,7 +729,8 @@ function renderShooter(id){
   on("#openLast", () => { recDisc = discKey(lastS); uiTab = "records"; route(); window.scrollTo(0,0); });
   on("#bkNow", exportBackup); wireFbCard();
   wireBackup(); wireCsv();
-  v.querySelectorAll("#discSeg button").forEach(b => b.onclick = () => { recDisc = b.dataset.d; patFilter = "all"; renderShooter(id); });
+  v.querySelectorAll("#discSeg button").forEach(b => b.onclick = () => { recDisc = b.dataset.d; patFilter = "all"; trSel = null; renderShooter(id); });
+  if (MODE === "coach" && tab === "records" && scored.length) wireTrend(v, sh, scored, PL);
   v.querySelectorAll("[data-resume]").forEach(b => b.onclick = () => openFlowStep({sid: b.dataset.resume, step: 2}));
   v.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => { const s = state.sessions.find(x => x.id === b.dataset.edit); if (isDry(s)) return openFlowStep({sid: s.id, step: 2}); openSessionForm(s); });
   v.querySelectorAll("[data-del]").forEach(b => b.onclick = () => askDeleteSession(b));
@@ -686,7 +766,7 @@ function sessionBlock(s, idx){
   }).join("");
   const grp = POS.filter(([k]) => s.group?.[k]).map(([k,nm]) => `<span class="pos ${k}">${k}</span> <b class="num">${s.group[k]} cm</b>`).join(" &nbsp; ");
   const cond = [evOf(s) === "rapid" && s.timeLimit ? `Time limit ${s.timeLimit} s per series` : "", s.range, s.wind && "Wind "+s.wind, s.light && "Light "+s.light, s.temp && s.temp].filter(Boolean).join(" · ");
-  return `<details class="sess" ${idx===0 || dupsOf(s).length ? "open" : ""}>
+  return `<details class="sess" id="sess-${esc(s.id)}" ${idx===0 || dupsOf(s).length ? "open" : ""}>
     <summary>
       <span><b>${esc(fmtDate(s.date))}</b> <span class="chip">${esc(discLabel(s))}</span>${discKey(s) === "300-3p" && evOf(s) === "rapid" ? ` <span class="chip evchip rapid">Mil Rapid</span>` : ""} <span class="chip">${esc(kindLabel(s.kind))}</span>${s.source?.kind === "range" ? ` <span class="chip rngchip">Range</span>` : ""}${sprOf(s)!==10 && !isDry(s) ? ` <span class="chip">${sprOf(s)}-shot series</span>` : ""}${MODE === "coach" ? (s.source?.kind === "shooter" ? ` <span class="chip srcchip">From shooter${s.source.verified ? " ✓" : ""}</span>` : "") : (s.sentAt && (s.updatedAt||0) <= s.sentAt + 5000 ? ` <span class="chip" style="color:var(--good);border-color:var(--good)">Sent</span>` : ` <span class="chip" style="color:var(--warn);border-color:var(--warn)">Not sent</span>`)}</span>
       <span class="num" style="grid-row:1/3;align-self:center;text-align:right"><b style="font-size:20px">${isDry(s) ? dryN(s).n : isGroup(s) ? "—" : fmtNum(c.total)}</b><span class="muted">${isDry(s) ? " " + dryN(s).u : "/" + c.max}</span>${isDry(s) ? "" : `<br><span class="label">${c.x} inner 10s</span>`}</span>
@@ -762,6 +842,99 @@ function trendChart(list){
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Average score per shot over recent sessions">${g}${line("K","--k",2)}${line("P","--p",2)}${line("S","--s",2)}${line(null,"--ink",2.5)}${labels}</svg>`;
 }
 
+/* ---- coach: tap-through trend chart (filters, tap a point, compare two shooters) ---- */
+let trFor = null, trSel = null, trCmp = "";
+const TR_PER = [["15","Last 15"],["90","3 months"],["all","All"]];
+const trAgo = s => (Date.now() - new Date((s.date || "") + "T12:00:00").getTime()) / 864e5;
+const trDateOk = s => /^\d{4}-\d{2}-\d{2}$/.test(s.date || "") && Number.isFinite(new Date(s.date + "T12:00:00").getTime());
+const trEv = list => { const k = lsGet("rc-tr-ev") || "all"; const evs = new Set(list.filter(s => discKey(s) === "300-3p").map(evOf)); return evs.size > 1 && (k === "slow" || k === "rapid") ? k : "all"; };
+const trKind = list => { const k = lsGet("rc-tr-kind") || "all"; return k !== "all" && list.some(s => (s.kind || "Practice") === k) ? k : "all"; };
+function trFilter(list, kind, ev = "all"){   // list newest first -> filtered, oldest first
+  const per = lsGet("rc-tr-per") || "15";
+  let l = list.filter(s => trDateOk(s) && (kind === "all" || (s.kind || "Practice") === kind) && (ev === "all" || evOf(s) === ev));
+  if (per === "90") l = l.filter(s => trAgo(s) <= 91); else if (per === "15") l = l.slice(0, 15);
+  return l.slice().reverse();
+}
+function coachTrend(sh, scored, PL){
+  if (trFor !== sh.id) { trFor = sh.id; trSel = null; trCmp = ""; }
+  let pos = lsGet("rc-tr-pos") || "all"; if (pos !== "all" && !PL.some(([k]) => k === pos)) pos = "all";
+  const kind = trKind(scored), per = lsGet("rc-tr-per") || "15", ev = trEv(scored);
+  const twoEv = new Set(scored.filter(s => discKey(s) === "300-3p").map(evOf)).size > 1;
+  const kinds = [...new Set(scored.map(s => s.kind || "Practice"))];
+  const dk = scored[0] ? discKey(scored[0]) : null;
+  const others = MODE === "coach" ? state.shooters.filter(o => o.id !== sh.id && sessionsFor(o.id).some(s => discKey(s) === dk && !noScore(s))).sort((a,b) => (a.name||"").localeCompare(b.name||"")) : [];
+  if (trCmp && !others.some(o => o.id === trCmp)) trCmp = "";
+  const cmpSh = trCmp ? state.shooters.find(o => o.id === trCmp) : null;
+  const mine = trFilter(scored, kind, ev);
+  const theirs = cmpSh ? trFilter(sessionsFor(cmpSh.id).filter(s => discKey(s) === dk && !noScore(s)), kind, ev) : [];
+  const val = (s, k) => { const c = calc(s); return k ? c.pos[k]?.avg ?? null : c.avg; };
+  const chip = (grp, v, t, on) => `<button type="button" data-tr="${grp}" data-v="${esc(v)}" aria-pressed="${on}">${esc(t)}</button>`;
+  const filters = `<div class="trf">
+      ${PL.length > 1 ? `<div class="seg">${chip("pos","all","All",pos==="all")}${PL.map(([k,n]) => chip("pos",k,n,pos===k)).join("")}</div>` : ""}
+      ${kinds.length > 1 ? `<div class="seg">${chip("kind","all","All types",kind==="all")}${KINDS.filter(([k]) => kinds.includes(k)).map(([k,t]) => chip("kind",k,t,kind===k)).join("")}</div>` : ""}
+      ${twoEv ? `<div class="seg">${chip("ev","all","Slow + Rapid",ev==="all")}${chip("ev","slow","Slow",ev==="slow")}${chip("ev","rapid","Mil Rapid",ev==="rapid")}</div>` : ""}
+      <div class="seg">${TR_PER.map(([k,t]) => chip("per",k,t,per===k)).join("")}</div>
+      ${others.length ? `<select id="trCmp" aria-label="Compare with another shooter"><option value="">Compare with…</option>${others.map(o => `<option value="${esc(o.id)}" ${o.id === trCmp ? "selected" : ""}>${esc(o.name || o.serviceNo || "?")}</option>`).join("")}</select>` : ""}
+    </div>`;
+  const head = `<div class="row"><h2>Trend</h2><span class="spacer"></span><span class="label">avg per shot · ${mine.length} session${mine.length === 1 ? "" : "s"}</span></div>`;
+  if (!mine.length) return head + filters + `<p class="muted" style="margin:6px 0 0">No sessions match these filters.</p>`;
+  // x by date; sessions on the same day spread a little
+  const tOf = list => { const byDay = {}; list.forEach(s => (byDay[s.date] = byDay[s.date] || []).push(s));
+    const m = new Map(); for (const d in byDay) { const L = byDay[d], t0 = new Date(d + "T12:00:00").getTime(); L.forEach((s,i) => m.set(s, t0 + (i - (L.length - 1) / 2) * 0.3 * 864e5)); } return m; };
+  const tm = tOf(mine), tt = tOf(theirs);
+  const ts = [...tm.values(), ...tt.values()], t0 = Math.min(...ts), t1 = Math.max(...ts);
+  const W = 440, H = 250, L = 36, R = 10, T = 12, B = 30;
+  const x = t => t1 === t0 ? (L + W - R) / 2 : L + (t - t0) * (W - L - R) / (t1 - t0);
+  const lines = pos === "all" ? [...PL.map(([k,,c]) => ({k, c, w: 2})), {k: null, c: "--ink", w: 2.5}] : [{k: pos, c: PL.find(([k]) => k === pos)[2], w: 2.5}];
+  const cmpKey = pos === "all" ? null : pos;
+  const vals = []; for (const s of mine) for (const l of lines) { const v = val(s, l.k); if (v !== null) vals.push(v); }
+  for (const s of theirs) { const v = val(s, cmpKey); if (v !== null) vals.push(v); }
+  if (!vals.length) return head + filters + `<p class="muted">Enter scores to see the trend.</p>`;
+  let lo = Math.floor(Math.min(...vals) * 2) / 2, hi = Math.min(10.9, Math.ceil(Math.max(...vals) * 2) / 2); if (hi - lo < 1) lo = Math.max(0, hi - 1);
+  const y = v => T + (hi - v) * (H - T - B) / (hi - lo);
+  const step = Math.max(0.5, Math.ceil((hi - lo) / 6 * 2) / 2);
+  let g = ""; for (let t = lo; t <= hi + 1e-9; t += step) g += `<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-5}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="var(--muted)" font-family="IBM Plex Mono,monospace">${t.toFixed(1)}</text>`;
+  const sel = trSel && (mine.find(s => s.id === trSel) || theirs.find(s => s.id === trSel)), selMine = sel && mine.includes(sel);
+  if (sel) g += `<line x1="${x((selMine ? tm : tt).get(sel))}" x2="${x((selMine ? tm : tt).get(sel))}" y1="${T}" y2="${H-B}" stroke="var(--muted)" stroke-dasharray="3 4"/>`;
+  const poly = (list, m, k, c, w, dash) => { const p = list.map(s => { const v = val(s, k); return v === null ? null : [x(m.get(s)), y(v), s]; }).filter(Boolean); if (!p.length) return "";
+    return `<polyline points="${p.map(q => q[0] + "," + q[1]).join(" ")}" fill="none" stroke="var(${c})" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${dash ? 'stroke-dasharray="7 5"' : ""}/>` +
+      p.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="${q[2] === sel ? 6 : 3}" fill="var(${c})" ${q[2] === sel ? 'stroke="var(--surface)" stroke-width="2"' : ""}/>`).join(""); };
+  for (const l of lines) g += poly(mine, tm, l.k, l.c, l.w);
+  if (cmpSh) g += poly(theirs, tt, cmpKey, "--olive", 2.5, true);
+  // date labels
+  // dates: evenly across the whole time shown (both shooters)
+  const nLab = t1 === t0 ? 1 : 4;
+  for (let i = 0; i < nLab; i++) { const t = nLab === 1 ? t0 : t0 + i * (t1 - t0) / (nLab - 1), xx = x(t), an = nLab === 1 ? "middle" : i === 0 ? "start" : i === nLab - 1 ? "end" : "middle";
+    const d = new Date(t); g += `<text x="${an === "start" ? L : an === "end" ? W - R : xx}" y="${H-10}" text-anchor="${an}" font-size="12" fill="var(--muted)" font-family="IBM Plex Mono,monospace">${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}${(t1 - t0) > 300 * 864e5 ? "/" + String(d.getFullYear()).slice(2) : ""}</text>`; }
+  // tap areas: a band per session of this shooter, a circle per session of the other
+  const xs = mine.map(s => x(tm.get(s)));
+  g += mine.map((s,i) => { const a = i ? (xs[i-1] + xs[i]) / 2 : L - 10, b = i < mine.length - 1 ? (xs[i] + xs[i+1]) / 2 : W; return `<rect x="${a}" y="0" width="${Math.max(1, b - a)}" height="${H}" fill="transparent" data-tp="${esc(s.id)}" style="cursor:pointer"/>`; }).join("");
+  if (cmpSh) g += theirs.map(s => { const v = val(s, cmpKey); return v === null ? "" : `<circle cx="${x(tt.get(s))}" cy="${y(v)}" r="16" fill="transparent" data-tp="${esc(s.id)}" style="cursor:pointer"/>`; }).join("");
+  const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Average score per shot over time. Tap a point to see the session.">${g}</svg>`;
+  const legend = `<div class="legend">${lines.map(l => `<span><i style="background:var(${l.c})${l.k ? "" : ";height:2px"}"></i>${l.k ? PL.find(([k]) => k === l.k)[1] : "Overall"}</span>`).join("")}${cmpSh ? `<span><i style="background:var(--olive);height:2px"></i>${esc(cmpSh.name || "?")} ${theirs.length ? `(dashed${pos === "all" ? ", overall" : ""})` : "· no sessions in these filters"}</span>` : ""}</div>`;
+  let info = `<p class="label" style="margin:6px 0 0">Tap a point to see that session.</p>`;
+  if (sel) { const c = calc(sel), who = selMine ? null : cmpSh, idx = mine.indexOf(sel);
+    const posTxt = posOf(sel).map(([k]) => c.pos[k]?.avg != null ? `<span class="pos ${k}">${k}</span> <b class="num">${c.pos[k].avg.toFixed(2)}</b>` : "").filter(Boolean).join(" &nbsp; ");
+    info = `<div class="trinfo" role="status">
+      <div><b>${who ? esc(who.name || "?") + " · " : ""}${esc(fmtDate(sel.date))}</b> <span class="chip">${esc(kindLabel(sel.kind))}</span></div>
+      <div class="num" style="margin-top:4px">Score <b>${fmtNum(c.total)}</b>${c.shots ? ` / ${c.shots * 10}` : ""} · avg <b>${c.avg != null ? c.avg.toFixed(2) : "—"}</b>${c.x ? ` · ${c.x} X` : ""}</div>
+      ${posTxt ? `<div style="margin-top:4px">${posTxt}</div>` : ""}
+      <div class="row" style="margin-top:8px;gap:8px">${selMine ? `<button type="button" data-trstep="-1" ${idx <= 0 ? "disabled" : ""} aria-label="Earlier session">‹</button><button type="button" data-trstep="1" ${idx >= mine.length - 1 ? "disabled" : ""} aria-label="Later session">›</button>` : ""}<span class="spacer"></span>
+        ${selMine ? `<button type="button" class="primary" data-tropen="${esc(sel.id)}">Open session</button>` : `<button type="button" class="primary" data-trgo="${esc(who.id)}">Open ${esc(who.name || "shooter")}</button>`}</div></div>`; }
+  return head + filters + `<div class="chartbox">${svg}</div>` + legend + info;
+}
+function wireTrend(v, sh, scored, PL){
+  const card = v.querySelector("#trCard"); if (!card) return;
+  const redraw = () => { card.innerHTML = coachTrend(sh, scored, PL); wireTrend(v, sh, scored, PL); };
+  card.querySelectorAll("[data-tr]").forEach(b => b.onclick = () => { lsSet("rc-tr-" + b.dataset.tr, b.dataset.v); trSel = null; redraw(); });
+  const cs = card.querySelector("#trCmp"); if (cs) cs.onchange = () => { trCmp = cs.value; trSel = null; redraw(); };
+  card.querySelectorAll("[data-tp]").forEach(r => r.addEventListener("click", () => { trSel = trSel === r.dataset.tp ? null : r.dataset.tp; redraw(); }));
+  card.querySelectorAll("[data-trstep]").forEach(b => b.onclick = () => { const m = trFilter(scored, trKind(scored), trEv(scored)), i = m.findIndex(s => s.id === trSel) + Number(b.dataset.trstep); if (m[i]) { trSel = m[i].id; redraw(); } });
+  const op = card.querySelector("[data-tropen]"); if (op) op.onclick = () => { const d = document.getElementById("sess-" + op.dataset.tropen); if (!d) return;
+    d.open = true; d.scrollIntoView({behavior: "smooth", block: "start"}); d.classList.remove("flash"); void d.offsetWidth; d.classList.add("flash"); };
+  const go = card.querySelector("[data-trgo]"); if (go) go.onclick = () => { location.hash = "shooter-" + go.dataset.trgo; };
+}
+
 /* ---- sheets ---- */
 function closeSheet(){ $("#sheetRoot").innerHTML = ""; if (flowResume){ const f = flowResume; flowResume = null; return openFlowStep(f); } if (state.ready) route(); }
 function sheet(html){
@@ -784,6 +957,10 @@ function openShooterForm(sh){
       <div class="field"><label for="f-no">ID *</label><input id="f-no" required ${MODE === "shooter" ? "readonly" : ""} value="${esc(sh?.serviceNo)}"></div>
       <div class="field"><label for="f-mob">Mobile</label><input id="f-mob" type="tel" inputmode="tel" ${MODE === "shooter" ? "readonly" : ""} value="${esc(sh?.mobile ?? "")}"></div>
       ${MODE === "shooter" ? `<div class="field full"><label for="f-code">Approval code</label><input id="f-code" readonly value="${esc(sh?.coachCode ?? "")}"></div>` : `<input id="f-code" type="hidden" value="${esc(sh?.coachCode ?? "")}">`}
+      ${MODE === "coach" ? `<div class="field full"><label for="f-ev">300m 3P event</label><select id="f-ev">
+        <option value="" ${sh?.event300 ? "" : "selected"}>Work it out from his sessions${sh ? ` (now: ${shEv(sh) === "rapid" ? "Military Rapid" : "Slow"})` : ""}</option>
+        <option value="slow" ${sh?.event300 === "slow" ? "selected" : ""}>Slow event</option><option value="rapid" ${sh?.event300 === "rapid" ? "selected" : ""}>Military Rapid event</option></select>
+        <span class="muted" style="font-size:13px">Range results for him are filed under this event.</span></div>` : ""}
       <details class="more full" open><summary>Rifle, sight, goals, notes</summary><div class="fields">
       <div class="field full"><label for="f-rifle">Rifle & ammunition</label><input id="f-rifle" placeholder="e.g. Grünig 300 · .308 Win, Lapua 185gr" value="${esc(sh?.rifle)}"></div>
       <div class="field"><label for="f-clickmm">Sight click moves the hit (mm)</label><input id="f-clickmm" inputmode="decimal" placeholder="e.g. 2" value="${esc(sh?.clickMm ?? "")}"></div>
@@ -811,8 +988,9 @@ function openShooterForm(sh){
       if (!ok) { p.querySelector("#shConfirm").innerHTML = `<div class="err">Your approval doesn't match. Ask your coach.</div>`; return; } }
     data.fromShooter = !!sh?.fromShooter;
     data.approved = true;
+    data.event300 = MODE === "coach" ? ($("#f-ev")?.value || null) : (sh?.event300 ?? null);
     const id = sh?.id || uid();
-    try { await state.db.collection("shooters").doc(id).set(data); closeSheet(); toast(sh ? "Shooter saved" : "Shooter added"); if (!sh) location.hash = "shooter-"+id; }
+    try { await state.db.collection("shooters").doc(id).set(data); closeSheet(); toast(sh ? "Shooter saved" : "Shooter added"); if (!sh) location.hash = "shooter-"+id; alignRangeEvents(); }
     catch(err){ toast("Couldn't save: " + (err.message||err.code||"check your access")); }
   };
   const del = p.querySelector("#delSh");
@@ -842,7 +1020,7 @@ function openSessionForm(s, presetShooter){
     <form id="sf" class="fields">
       <div class="field full"><label for="s-sh">Shooter</label><select id="s-sh">${shooters.map(x=>`<option value="${esc(x.id)}" ${x.id===sel?"selected":""}>${esc(shooterLabel(x))}</option>`).join("")}</select></div>
       <div class="field"><label for="s-date">Date</label><input id="s-date" type="date" value="${esc(s?.date || today())}" required></div>
-      <div class="field"><label for="s-kind">Type</label><select id="s-kind">${KINDS.map(([k,l])=>`<option value="${k}" ${k===(s?.kind||"Practice")?"selected":""}>${l}</option>`).join("")}</select></div>
+      <div class="field"><label for="s-kind">Type</label><select id="s-kind">${kindsUi(s?.kind).map(([k,l])=>`<option value="${k}" ${k===(s?.kind||"Practice")?"selected":""}>${l}</option>`).join("")}</select></div>
       <div class="field full"><label for="s-disc">Event</label><select id="s-disc">${Object.entries(DISC).filter(([k]) => k !== "drill" || f.disc === "drill").map(([k,d]) => `<option value="${k}" ${k===f.disc?"selected":""}>${d.name}</option>`).join("")}</select></div>
       <div id="box300" class="full" style="display:contents" ${f.disc === "300-3p" ? "" : "hidden"}>
       <div class="field full"><label>300m event</label><div class="seg" id="evSeg">${Object.entries(EVENTS).map(([k,v])=>`<button type="button" data-e="${k}" aria-pressed="${k===f.event}">${v}</button>`).join("")}</div></div>
@@ -2573,7 +2751,7 @@ function showUpdateBar(){
 }
 /* ---- what's new: shown once after an update ---- */
 const APP_VERSION = "2026-12-24";   // What's new text version: change only when there is something to announce
-const APP_BUILD = 25;               // raise by 1 with every SHOOTER app publish (RC Coach compares against it); shooters' sessions report it to RC Coach
+const APP_BUILD = 26;               // raise by 1 with every SHOOTER app publish (RC Coach compares against it); shooters' sessions report it to RC Coach
 const WHATS_NEW = {
   shooter: ["<b>Coach feedback comes to you by itself:</b> when your coach writes feedback, it appears on your Today page and under the session the next time you open Range Card with internet. No more copying from WhatsApp.",
             "Results from the range keep arriving by themselves, with every shot and the result PDF."],
@@ -2813,13 +2991,14 @@ function coachAnalysis(ss){
 // 7 + 8. squad table and training load (Squad screen)
 function squadAnalysis(shooters){
   if (MODE !== "coach" || !shooters.length) return "";
-  const counts = {}; for (const s of state.sessions) counts[discKey(s)] = (counts[discKey(s)] || 0) + 1;
-  const discs = Object.keys(counts).sort((a,b) => counts[b] - counts[a]); if (!discs.length) return "";
-  let dk = lsGet("rc-sq-disc"); if (!discs.includes(dk)) dk = discs[0];
-  const tgt = Number(lsGet("rc-sq-target-" + dk)) || null, now = Date.now(), day = 864e5;
+  const counts = {}; for (const s of state.sessions) if (!isDry(s)) counts[grpKey(s)] = (counts[grpKey(s)] || 0) + 1;
+  const discs = Object.keys(counts).sort((a,b) => grpRank(a) - grpRank(b) || counts[b] - counts[a]); if (!discs.length) return "";
+  let dk = lsGet("rc-sq-disc"); if (dk === "300-3p") dk = "300-3p:slow"; if (!discs.includes(dk)) dk = discs[0];
+  const tgt = Number(lsGet("rc-sq-target-" + dk) ?? (dk === "300-3p:slow" ? lsGet("rc-sq-target-300-3p") : null)) || null, now = Date.now(), day = 864e5;
+  const inEv = sh => shGroup(sh) === dk || sessionsFor(sh.id).some(s => grpKey(s) === dk && !noScore(s));   // the table lists only this event's shooters; training load keeps everyone
   const ago = s => (now - new Date((s.date || "") + "T12:00:00").getTime()) / day;
   const rows = shooters.map(sh => {
-    const ss = sessionsFor(sh.id).filter(s => discKey(s) === dk && !noScore(s)), cs = ss.map(s => ({s, c: calc(s)})).filter(x => x.c.avg !== null);
+    const ss = sessionsFor(sh.id).filter(s => grpKey(s) === dk && !noScore(s)), cs = ss.map(s => ({s, c: calc(s)})).filter(x => x.c.avg !== null);
     const mean = l => { const t = l.reduce((a,x)=>a+x.c.total,0), n = l.reduce((a,x)=>a+x.c.shots,0); return n ? t/n : null; };
     const recent = mean(cs.slice(0, 3)), best = cs.length ? Math.max(...cs.map(x => x.c.avg)) : null;
     const a1 = mean(cs.filter(x => ago(x.s) <= 28)), a0 = mean(cs.filter(x => ago(x.s) > 28 && ago(x.s) <= 56)), chg = a1 !== null && a0 !== null ? a1 - a0 : null;
@@ -2829,20 +3008,31 @@ function squadAnalysis(shooters){
     const lastD = all[0]?.date || null, idle = lastD ? Math.floor(ago(all[0])) : null;
     return {sh, recent, best, chg, sd, n: cs.length, w: w.length, wShots: shotsOf(w), m4: m4.length, m4Shots: shotsOf(m4), lastD, idle};
   });
-  const ranked = rows.filter(r => r.recent !== null).sort((a,b) => b.recent - a.recent).concat(rows.filter(r => r.recent === null));
+  // sort by a tapped column (default: recent, best first); shooters with no figure stay at the bottom
+  let [sk, sdir] = (lsGet("rc-sq-sort") || "recent:-1").split(":"); sdir = Number(sdir) || -1;
+  const SQK = {name: r => (r.sh.name || "").toLowerCase(), recent: r => r.recent, best: r => r.best, chg: r => r.chg, sd: r => r.sd};
+  if (!SQK[sk]) sk = "recent";
+  const evRows = rows.filter(r => inEv(r.sh));
+  const has = evRows.filter(r => SQK[sk](r) !== null), none = evRows.filter(r => SQK[sk](r) === null);
+  has.sort((a,b) => { const p = SQK[sk](a), q = SQK[sk](b); const d = sk === "name" ? p.localeCompare(q) : p - q; return d * sdir || (b.recent ?? -1) - (a.recent ?? -1); });
+  none.sort((a,b) => (a.sh.name || "").localeCompare(b.sh.name || ""));
+  const ranked = has.concat(none);
+  const sqh = (k, t, first) => `<button type="button" class="sqh" data-sqs="${k}" data-first="${first}" aria-label="Sort by ${t}">${t}${sk === k ? (sdir > 0 ? " ▲" : " ▼") : ""}</button>`;
   const f2 = v => v === null ? "–" : v.toFixed(2);
-  const table = `<div class="tablewrap"><table class="anat sq"><thead><tr><th>#</th><th>Shooter</th><th>Recent</th><th>Best</th><th>4 wk</th><th>Steady</th>${tgt ? "<th>Target</th>" : ""}</tr></thead><tbody>${ranked.map((r,i) => `<tr><td class="num">${r.recent === null ? "" : i+1}</td><td><button class="linkbtn" data-go="${esc(r.sh.id)}">${esc(r.sh.name || "?")}</button></td><td class="num"><b>${f2(r.recent)}</b></td><td class="num">${f2(r.best)}</td>
+  const table = `<div class="tablewrap"><table class="anat sq rk"><thead><tr><th>#</th><th>${sqh("name","Shooter",1)}</th><th>${sqh("recent","Recent",-1)}</th><th>${sqh("best","Best",-1)}</th><th>${sqh("chg","4 wk",-1)}</th><th>${sqh("sd","Steady",1)}</th>${tgt ? "<th>Target</th>" : ""}</tr></thead><tbody>${ranked.map((r,i) => `<tr><td class="num">${SQK[sk](r) === null || sk === "name" ? "" : i+1}</td><td><button class="linkbtn" data-go="${esc(r.sh.id)}">${esc(r.sh.name || "?")}</button></td><td class="num"><b>${f2(r.recent)}</b></td><td class="num">${f2(r.best)}</td>
       <td class="num ${r.chg === null ? "" : r.chg >= 0 ? "okt" : "warnt"}">${r.chg === null ? "–" : (r.chg >= 0 ? "+" : "") + r.chg.toFixed(2)}</td><td class="num">${r.sd === null ? "–" : "±" + r.sd.toFixed(2)}</td>${tgt ? `<td>${r.recent === null ? "" : r.recent >= tgt ? `<span class="okt">✓</span>` : `<span class="warnt">${(tgt - r.recent).toFixed(2)} short</span>`}</td>` : ""}</tr>`).join("")}</tbody></table></div>`;
   const load = `<div class="tablewrap"><table class="anat sq"><thead><tr><th>Shooter</th><th>7 days</th><th>28 days</th><th>Last</th></tr></thead><tbody>${rows.slice().sort((a,b) => (b.m4Shots - a.m4Shots)).map(r => `<tr><td><button class="linkbtn" data-go="${esc(r.sh.id)}">${esc(r.sh.name || "?")}</button></td>
       <td class="num">${r.w} / ${r.wShots}</td><td class="num">${r.m4} / ${r.m4Shots}</td><td class="num ${r.idle === null || r.idle >= 14 ? "warnt" : r.idle >= 7 ? "amber" : ""}">${r.lastD ? esc(dShort(r.lastD)) + (r.idle >= 7 ? `<br><small>${r.idle} days</small>` : "") : "never"}</td></tr>`).join("")}</tbody></table></div>`;
   const idle7 = rows.filter(r => r.idle === null || r.idle >= 7).length;
-  return anaCard("Squad table", "average per shot", `<div class="row" style="flex-wrap:wrap;gap:8px"><select id="sqDisc" aria-label="Event">${discs.map(d => `<option value="${esc(d)}" ${d === dk ? "selected" : ""}>${esc(DISC[d]?.short || d)}</option>`).join("")}</select>
+  return anaCard("Squad table", "average per shot", `<div class="row" style="flex-wrap:wrap;gap:8px"><select id="sqDisc" aria-label="Event">${discs.map(d => `<option value="${esc(d)}" ${d === dk ? "selected" : ""}>${esc(grpShort(d))}</option>`).join("")}</select>
       <label class="muted" style="font-size:13px;display:flex;align-items:center;gap:6px">Target <input id="sqTgt" inputmode="decimal" placeholder="e.g. 9.0" value="${tgt ?? ""}" style="width:80px"></label></div>${table}
       <p class="anan">Recent = last 3 sessions. 4 wk = last 4 weeks against the 4 weeks before. Steady = spread of the last 5 session averages (lower is steadier). Grouping prac sessions left out.</p>`) +
     anaCard("Training load", idle7 ? `${idle7} not shot in 7 days` : "all active", `${load}<p class="anan">Sessions / shots fired, sighters and dry-practice calls included. Amber = 7 days or more without a session, red = 14 or more.</p>`);
 }
 function wireSquadAnalysis(v){
   const d = v.querySelector("#sqDisc"); if (d) d.onchange = () => { lsSet("rc-sq-disc", d.value); route(); };
+  v.querySelectorAll("[data-sqs]").forEach(b => b.onclick = () => { const [k, dir] = (lsGet("rc-sq-sort") || "recent:-1").split(":");
+    lsSet("rc-sq-sort", b.dataset.sqs + ":" + (k === b.dataset.sqs ? -Number(dir) : Number(b.dataset.first))); route(); });
   const t = v.querySelector("#sqTgt"); if (t) t.onchange = () => { const x = parseFloat(t.value); lsSet("rc-sq-target-" + (d ? d.value : ""), Number.isFinite(x) && x > 0 && x <= 10.9 ? String(x) : null); route(); };
 }
 
@@ -2909,7 +3099,9 @@ function clicksFor(mm){
 
 /* ---- Session kinds ---- */
 const KINDS = [["Practice","Training"],["Match","Match"],["Selection trial","Selection"],["Grouping/zeroing","Grouping prac"],["Dry practice","Dry prac"]];
-const kindLabel = k => (KINDS.find(x => x[0] === k) || [k, k || "Training"])[1];
+// shooter app: Live prac, Match, Grouping prac, Dry prac (Selection only shows on a session that already is one, e.g. a range result the coach marked Selection)
+const kindsUi = cur => MODE === "coach" ? KINDS : KINDS.filter(([k]) => k !== "Selection trial" || k === cur).map(([k, l]) => [k, k === "Practice" ? "Live prac" : l]);
+const kindLabel = k => MODE !== "coach" && (k === "Practice" || !k) ? "Live prac" : (KINDS.find(x => x[0] === k) || [k, k || "Training"])[1];
 const WELL_CHIPS = ["Natural point of aim","Position","Hold","Trigger","Follow-through","Breathing","Shot plan","Wind reading"];
 const WORK_CHIPS = ["Natural point of aim","Position","Hold","Trigger","Follow-through","Breathing","Shot plan","Wind reading","Time"];
 const E_SYSTEMS = ["Megalink","SIUS","Meyton","DISAG","Other"];
@@ -2945,7 +3137,7 @@ function openLogFlow(shooterId){
   const sh = shooterById(shooterId), last = sessionsFor(shooterId)[0];
   const f = {
     disc: last ? discKey(last) : "50-3p",
-    kind: last && last.kind ? last.kind : "Practice",
+    kind: last && last.kind && kindsUi().some(([k]) => k === last.kind) ? last.kind : "Practice",
     perPos: last ? perPosOf(last) : 20,
     spr: last ? sprOf(last) : 10,
     event: last ? evOf(last) : "slow", timeLimit: last?.timeLimit ?? null,
@@ -2964,7 +3156,7 @@ function openLogFlow(shooterId){
     <div><div class="flabel">Event</div>
       <div class="tiles" id="lfDisc">${Object.entries(DISC).map(([k,d]) => `<button type="button" class="tile${k==="drill"?" dashed":""}" data-d="${k}"><b>${d.name}</b><span>${d.sub}</span></button>`).join("")}</div></div>
     <div><div class="flabel">Session type</div>
-      <div class="seg" id="lfKind">${KINDS.map(([v,l]) => `<button type="button" data-k="${esc(v)}" style="padding:10px 4px;font-size:13px">${l}</button>`).join("")}</div></div>
+      <div class="seg" id="lfKind">${kindsUi().map(([v,l]) => `<button type="button" data-k="${esc(v)}" style="padding:10px 4px;font-size:13px">${l}</button>`).join("")}</div></div>
     <div id="lfOpts" style="display:flex;flex-direction:column;gap:12px"></div>
     <div><div class="flabel" id="lfSprLbl">Shots per series</div><div class="seg" id="lfSpr"></div></div>
     <div class="hint" id="lfDryTip" hidden><b>Dry practice:</b> no live rounds and no score. On the next screen choose your drills: call shots, NPA check, holding, blank wall, countdown trigger, eyes-closed balance and position build. Your coach sees the results.</div>
@@ -3355,7 +3547,9 @@ async function importPayload(p, meta){
       coachCode: p.cd || "", approved: true, fromShooter: true, createdAt: Date.now(), updatedAt: Date.now()};
     const {id: _drop, ...rest} = sh; await state.db.collection("shooters").doc(id).set(rest);
   }
-  const sid = p.rg ? rngId(p.rg) : "sync-" + String(p.sid).replace(/[^a-z0-9]/gi,"").slice(0,32);
+  let sid = p.rg ? rngId(p.rg) : "sync-" + String(p.sid).replace(/[^a-z0-9]/gi,"").slice(0,32);
+  // a range result that has since gone to another shooter (Wrong shooter?): this shooter's copy is kept as his own session, apart from the other shooter's result
+  if (p.rg) { const o = state.sessions.find(x => x.id === sid); if (o && o.source?.kind === "range" && o.shooterId !== sh.id) sid = "sync-" + String(p.sid).replace(/[^a-z0-9]/gi,"").slice(0,32); }
   const old = state.sessions.find(x => x.id === sid);
   const IMPORT_V = 2;   // 2: screen readings take their own series; doubtful card readings never move them
   if (old && (old.updatedAt || 0) >= (p.u || 0) && (old.iv || 0) >= IMPORT_V) {
@@ -3749,7 +3943,7 @@ async function fsPatch(path, obj, tok){
 }
 async function fsDel(path, tok){ const r = await fetch(FS_URL + "/" + path, {method: "DELETE", headers: fsHead(tok)}); if (!r.ok && r.status !== 404) throw new Error("server said " + r.status); }
 const rngDate = d => { const m = String(d || "").match(/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})/); return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : today(); };
-const RNG_KEEP = ["date","disc","perPos","dgeom","dpos","event","timeLimit","format","spr","series","x","bad","source","rngAt","createdAt"];
+const RNG_KEEP = ["date","disc","perPos","dgeom","dpos","event","timeLimit","format","spr","series","x","bad","source","rngAt","createdAt","kind","shooterId"];   // type and owner stay as the range set them (merit uses them)
 const rngId = rid => "rng-" + String(rid).replace(/[^a-z0-9-]/gi, "").slice(0, 60);
 // one Range Manager result → a session (keeps remarks, review and feedback already on the old one)
 function rangeSession(j, shooterId, old){
@@ -3767,7 +3961,7 @@ function rangeSession(j, shooterId, old){
     const sh = z.sh.filter(q => Number.isFinite(q[3]) && Number.isFinite(q[4])).map(q => ({x: q[3], y: q[4]}));
     const s = z.sg ? -1 : (cnt[z.p] = (cnt[z.p] ?? -1) + 1); if (!sh.length) continue;
     const same = plots.find(pl => pl.p === z.p && pl.s === s); if (same) same.sh.push(...sh); else plots.push({p: z.p, s, sh, src: "range", imported: true}); }
-  const base = {shooterId, date: rngDate(j.d), kind: KINDS.some(k => k[0] === j.k) ? j.k : "Match", disc, perPos, dgeom: null, dpos: null, event: "slow", timeLimit: null,
+  const base = {shooterId, date: rngDate(j.d), kind: KINDS.some(k => k[0] === j.k) ? j.k : "Match", disc, perPos, dgeom: null, dpos: null, event: disc === "300-3p" && shooterById(shooterId) ? shEv(shooterById(shooterId)) : "slow", timeLimit: null,
     format: disc === "300-3p" ? (perPos === 40 ? "3x40" : "3x20") : null, spr: 10, series, x, range: j.club || "",
     source: {kind: "range", rid: j.rid, relay: j.relay || "", lane: j.lane || "", comp: j.comp || "", org: j.org || "", time: j.time || "", sheet: j.sn || "", pdf: !!j.pdf}, rngAt: Number(j.at) || Date.now()};
   if (old) {
@@ -4274,6 +4468,49 @@ function cloudLine(){
   const big = Number(lsGet("rc-cloud-big")) || 0;
   return `Backed up ${new Date(i.at).toLocaleString(undefined, {day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"})}${wait ? ` · ${wait} change${wait === 1 ? "" : "s"} waiting` : " · up to date"}${big ? ` · ${big} too large to back up` : ""}`;
 }
+/* ---- coach Squad page: tabs, status line, folded cards ---- */
+let sqTab = lsGet("rc-sq-tab") || "squad";
+const foldOpen = {};
+function foldCard(key, html, auto){   // turn a card into a fold: its heading line stays visible, the rest opens on tap
+  if (!html) return "";
+  const m = html.match(/^\s*<div class="card"[^>]*>\s*(?:<div class="row">(<h2>[\s\S]*?<\/h2>[\s\S]*?)<\/div>|(<h2>[\s\S]*?<\/h2>))/);
+  if (!m) return html;
+  const head = m[1] || m[2], rest = html.slice(m.index + m[0].length).replace(/<\/div>\s*$/, "");
+  const open = foldOpen[key] ?? !!auto;
+  return `<details class="card fold" id="fd-${key}" ${open ? "open" : ""}><summary>${head}<span class="chev" aria-hidden="true"></span></summary><div class="foldin">${rest}</div></details>`;
+}
+const stTime = t => { const d = new Date(t); return d.toDateString() === new Date().toDateString() ? d.toLocaleTimeString(undefined, {hour: "2-digit", minute: "2-digit"}) : d.toLocaleDateString(undefined, {day: "2-digit", month: "short"}); };
+function coachStatus(shooters, appStats){
+  const key = !!lsGet(SYNC_KEY), chips = [];
+  const t = Number(lsGet(SYNC_LAST)) || 0;
+  chips.push(!key ? {k: "sync", warn: 1, t: "Add your Tally key"} : t ? {k: "sync", ok: 1, t: "✓ Synced " + stTime(t)} : {k: "sync", warn: 1, t: "Not synced yet"});
+  const a = fbA(), open = rngReview.filter(x => x.st === "check").length;
+  let cant = 0; if (a) { const shs = rvShooters(); cant = state.shooters.filter(sh => sh.approved !== false && !shs.includes(sh)).length; }
+  let rangeAct = false;
+  if (!a && !key) rangeAct = true;   // covered by the Tally key chip
+  else if (!a && rngSwitch) { chips.push({k: "range", warn: 1, t: "Range: one-time switch"}); rangeAct = true; }
+  else if (!a) chips.push({k: "range", t: navigator.onLine ? "Range: connecting…" : "Range: offline"});
+  else if (!(Number(lsGet("rc-rng-at")) || 0)) chips.push({k: "range", t: "Range: not checked yet"});
+  else chips.push(open ? {k: "range", t: `Range: ${open} with range manager`} : {k: "range", ok: 1, t: "✓ Range checked " + stTime(Number(lsGet("rc-rng-at")))});
+  if (cant) { chips.push({k: "range", warn: 1, t: `${cant} can't get range results`}); rangeAct = true; }
+  let ci = null; try { ci = JSON.parse(lsGet(CL_INFO) || "null"); } catch(e){}
+  const wait = Object.keys(clOut()).length; let backupAct = false;
+  if (!key) backupAct = true;   // covered by the Tally key chip
+  else if (!ci) { chips.push({k: "backup", warn: 1, t: "Not backed up yet"}); backupAct = true; }
+  else chips.push({k: "backup", ok: !wait, t: wait ? `Backup: ${wait} waiting` : "✓ Backed up"});
+  if (shooters.length) chips.push(appStats.old ? {k: "app", warn: 1, t: `${appStats.old} on an old app`} : appStats.up ? {k: "app", ok: 1, t: `✓ ${appStats.up} on the latest app`} : {k: "app", t: "No app submissions yet"});
+  const html = `<div class="stline" aria-label="Status">${chips.map(c => `<button type="button" class="stchip${c.warn ? " warn" : c.ok ? " ok" : ""}" data-stgo="${c.k}">${esc(c.t)}</button>`).join("")}</div>`;
+  return {html, warn: chips.some(c => c.warn), rangeAct, backupAct};
+}
+function appCard(shooters, appStats, appOf){
+  if (!shooters.length) return "";
+  const old = shooters.filter(sh => { const a = appOf(sh.id); return a && a.av < APP_BUILD; }), none = shooters.filter(sh => !appOf(sh.id));
+  const nm = L => L.map(sh => esc(sh.name || sh.serviceNo || "?")).join(", ");
+  return foldCard("app", `<div class="card" style="gap:8px"><div class="row"><h2>Shooter app versions</h2><span class="spacer"></span><span class="label">${appStats.up} up to date · ${appStats.old} old · ${appStats.none} not submitted yet</span></div>
+    <p class="muted" style="margin:0;font-size:14px">From each shooter's last submitted session. Their app updates when they open it with internet.</p>
+    ${old.length ? `<p style="margin:0;font-size:14px"><b class="appv old">On an old app:</b> ${nm(old)}</p>` : ""}
+    ${none.length ? `<p style="margin:0;font-size:14px"><b>Not submitted yet:</b> ${nm(none)}</p>` : ""}</div>`, appStats.old > 0 && foldOpen.app);
+}
 function cloudCard(){
   if (MODE !== "coach") return "";
   return `<div class="card" style="gap:8px"><div class="row"><h2>Backup</h2><span class="spacer"></span><span class="label" id="clInfo">${esc(cloudLine())}</span></div>
@@ -4358,6 +4595,7 @@ route();
   if (!lsGet("rc-seen-ver") && !(MODE === "coach" ? (state.sessions.length || state.shooters.length) : me())) lsSet("rc-seen-ver", APP_VERSION);   // new install
   state.ready = true; route(); checkFbHash();
   if (MODE === "coach") { window.addEventListener("online", () => syncFromTally(false)); setTimeout(() => syncFromTally(false), 1500); setTimeout(() => autoReadAll(), 4000); }
+  if (MODE === "coach") setTimeout(() => alignRangeEvents(), 6000);
   if (MODE === "coach") { syncApproved(); document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncApproved(); cloudSync(false); } });
     setTimeout(() => cloudSync(false), 3500); window.addEventListener("online", () => cloudSync(false)); }
   const rngGo = () => MODE === "coach" ? fetchRangeCoach(false) : fetchRangeShooter(false);
