@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Range Card · Videos</title>
+<title>Blazing Sword Marksman · Videos</title>
 <meta name="description" content="Training videos and app guides, in English and Hindi.">
-<meta property="og:title" content="Range Card · Videos">
+<meta property="og:title" content="Blazing Sword Marksman · Videos">
 <meta property="og:description" content="Training videos and app guides, in English and Hindi.">
 <meta property="og:image" content="https://kthilagesh.github.io/Rangecard/icon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -42,6 +42,10 @@ ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
 .vw.land video{aspect-ratio:4/3;height:auto}
 .vw.land .ctl{position:static;flex:none;background:#05080f}
 .vw.land.fs video{flex:1;min-height:0;aspect-ratio:auto}
+.vw.port{aspect-ratio:auto;max-width:420px;display:flex;flex-direction:column}
+.vw.port video{aspect-ratio:4/5;height:auto}
+.vw.port .ctl{position:static;flex:none;background:#05080f}
+.vw.port.fs video{flex:1;min-height:0;aspect-ratio:auto}
 .cat{font-size:28px;margin:8px 0 -4px;display:flex;align-items:center;gap:10px}
 .cat small{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.1em;background:var(--gold);color:#111a33;border-radius:6px;padding:2px 7px}
 .vw.fs{position:fixed;inset:0;max-width:none;width:100vw;height:100vh;height:100dvh;aspect-ratio:auto;border-radius:0;z-index:50}
@@ -51,30 +55,33 @@ footer{text-align:center;color:var(--mu);font-size:14px;padding:0 0 40px}
 </style></head><body oncontextmenu="return false">
 <header><div class="wrap">
   <a href="./" id="backLink" style="color:#fff;font:600 16px/1 inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 6px;margin-bottom:10px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(255,255,255,.08)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</a>
-  <div class="brand"><img src="apple-touch-icon.png" alt=""><div><div class="eyebrow">Shooter guide</div><h1>Range Card</h1></div></div>
+  <div class="brand"><img src="apple-touch-icon.png" alt=""><div><div class="eyebrow">Shooter guide</div><h1>Blazing Sword Marksman</h1></div></div>
   <p>Training for your event, and guides to the app in English or Hindi.</p>
 </div></header>
 <main class="wrap">
   <section class="card">
-    <a class="open" href="./">Open Range Card</a>
+    <a class="open" href="./">Open BS Marksman</a>
     <p class="mu">iPhone: open in <b>Safari</b>. Android: open in <b>Chrome</b>.</p>
     <ol>
-      <li>Add Range Card to your home screen.</li>
+      <li>Add BS Marksman to your home screen.</li>
       <li>Register with your name, Shooter ID and WhatsApp number.</li>
       <li>Your coach approves you and sends your approval code on WhatsApp.</li>
     </ol>
     <p class="mu">Screenshots and screen recording of these videos are not permitted.</p>
   </section>
   <div id="list" style="display:flex;flex-direction:column;gap:16px"></div>
-  <a class="open" href="./">Open Range Card</a>
+  <a class="open" href="./">Open BS Marksman</a>
 </main>
 <footer>Maj K Thilagesh · ISSF Coach · D &amp; C</footer>
 <script>
 {
 const V = [
+  {c:"Training", t:"Shooting: introduction", s:"Hindi, English subtitles · 2:21 · Body, mind and four technical things; why the shooter's feedback to the coach matters.", n:"1", src:"shooting-introduction-hindi.mp4", p:"poster-shooting-introduction-hindi.jpg", open:true, port:true},
+  {c:"Training", t:"Shooting positions", s:"Hindi, English subtitles · 1:30 · Prone, standing and kneeling: the five things every position must give.", n:"2", src:"shooting-positions-hindi.mp4", p:"poster-shooting-positions-hindi.jpg", open:true, port:true},
+  {c:"Training", t:"Natural point of aim · INSAS", s:"Hindi, English subtitles · 1:30 · How to check it, why it matters, and when to check it in a match.", n:"3", src:"natural-point-of-aim-insas-hindi.mp4", p:"poster-natural-point-of-aim-insas-hindi.jpg", open:true, port:true},
   {c:"Training", t:"Prone breathing · INSAS iron sight, 300 m", s:"No sound. Three breaths, each smaller, then the natural pause, the shot and follow-through. Watch what the black does on the post.", n:"&#9654;", src:"prone-breathing-insas-300m.mp4", p:"poster-prone-breathing.jpg", open:true, land:true, only:"slow"},
-  {c:"App guides", t:"Range Card in 3 minutes", s:"English · The shooter app, step by step.", n:"&#9654;", src:"range-card-app.mp4?v=3", p:"poster-app.jpg?v=3", open:true},
-  {t:"Range Card · हिंदी में", s:"Hindi · शूटर ऐप, कदम दर कदम।", n:"&#9654;", src:"range-card-app-hindi.mp4?v=3", p:"poster-app-hi.jpg?v=3", open:true},
+  {c:"App guides", t:"The app in 3 minutes", s:"English · The shooter app, step by step.", n:"&#9654;", src:"range-card-app.mp4?v=3", p:"poster-app.jpg?v=3", open:true},
+  {t:"ऐप गाइड · हिंदी में", s:"Hindi · शूटर ऐप, कदम दर कदम।", n:"&#9654;", src:"range-card-app-hindi.mp4?v=3", p:"poster-app-hi.jpg?v=3", open:true},
   {t:"Read the electronic target screen", s:"English · Live camera guide, plotted shots, sighters, next series.", n:"&#9654;", src:"read-the-screen.mp4?v=3", p:"poster-screen.jpg?v=3", open:true},
   {t:"स्क्रीन पढ़ें · हिंदी में", s:"Hindi · लाइव कैमरा गाइड, शॉट प्लॉट, साइटर, अगली सीरीज़।", n:"&#9654;", src:"read-the-screen-hindi.mp4?v=3", p:"poster-screen-hi.jpg?v=3", open:true}
 ];
@@ -82,7 +89,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const DEMO = /[?&]demo=1/.test(location.search), LS = k => { try { return localStorage.getItem((DEMO ? "bsm-demo:" : "") + k); } catch(e){ return null; } };   // the demo keeps its own data
 if (DEMO) document.getElementById("backLink").href = "demo.html";
 let me = null; try { me = JSON.parse(LS("rc-me") || "null"); } catch(e){}
-const who = me && me.n ? `${me.n}${me.i ? " · ID " + me.i : ""}` : "Range Card · Maj K Thilagesh";
+const who = me && me.n ? `${me.n}${me.i ? " · ID " + me.i : ""}` : "Blazing Sword Marksman · Maj K Thilagesh";
 const fmt = t => !isFinite(t) ? "0:00" : Math.floor(t/60) + ":" + String(Math.floor(t%60)).padStart(2,"0");
 const list = document.getElementById("list");
 // Training videos for one event show only to shooters the coach has put in that event (it comes with his squad rank list)
@@ -91,10 +98,10 @@ const evOk = o => !o || (o === "slow" && /^300m 3P · Slow/.test(ev)) || (o === 
 const CATS = [...new Set(V.filter(v => evOk(v.only)).map(v => v.c || "App guides"))];
 const NEWC = "Training";
 list.innerHTML = CATS.map(c => `<h2 class="cat">${esc(c)}${c === NEWC ? " <small>NEW</small>" : ""}</h2>` + V.map((v,i) => [v,i]).filter(([v]) => (v.c || "App guides") === c && evOk(v.only)).map(([v,i]) => `<section class="card vid"><h2><span>${v.n}</span>${esc(v.t)}</h2>${v.s ? `<p class="mu">${esc(v.s)}</p>` : ""}
-  ${v.open || me ? `<div class="vw${v.land ? " land" : ""}" data-i="${i}"><video playsinline webkit-playsinline preload="none" poster="${v.p}" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback noplaybackrate"></video>
+  ${v.open || me ? `<div class="vw${v.land ? " land" : v.port ? " port" : ""}" data-i="${i}"><video playsinline webkit-playsinline preload="none" poster="${v.p}" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback noplaybackrate"></video>
         <div class="tap"></div><button class="big" aria-label="Play">▶</button>
     <div class="ctl"><button class="pp" aria-label="Play">▶</button><input type="range" min="0" max="1000" value="0" aria-label="Position"><span class="tm">0:00</span><button class="fsb" aria-label="Full screen">⤢</button></div></div>`
-  : `<div class="lock"><b>Open in Range Card</b><span>This video plays inside the Range Card app, after your coach approves you.</span></div>`}</section>`).join("")).join("");
+  : `<div class="lock"><b>Open in BS Marksman</b><span>This video plays inside the BS Marksman app, after your coach approves you.</span></div>`}</section>`).join("")).join("");
 const all = [...document.querySelectorAll(".vw")];
 all.forEach(w => {
   const v = w.querySelector("video"), pp = w.querySelector(".pp"), big = w.querySelector(".big"), rg = w.querySelector("input"), tm = w.querySelector(".tm");
